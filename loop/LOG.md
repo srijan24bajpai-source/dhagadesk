@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-11-30: release process
+The owner chose GitHub srijan24bajpai-source to publish. Releases are reviewed on the owner's Mac and committed by that account to its private copy (remote `release`), then deployed. Cloud builds merge to srijancreater/dhagadesk and wait for a release.
+
 ## 2026-11-30: publishing blocked
 Vercel blocked the Rent receipt deployment: the commit author (GitHub srijancreater) has no permission on the Vercel project. Merged on main, not live. Owner must link the accounts. Do not strip git data or change commit authors to get past this.
 
