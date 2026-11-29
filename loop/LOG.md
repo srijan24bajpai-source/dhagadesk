@@ -20,3 +20,6 @@ Checkout moved to Razorpay's hosted page (payment links). Tested with a stub and
 Why: late payment came up for freelancers; the 45-day and interest rules exist and the bank rate changed on 7 October. Evidence is secondary (no search-volume data). Calculators exist; DueDesk adds the invoice list, reminders and notice.
 Also considered: labour-code salary calculator (many already exist), DPDP compliance (not researched enough).
 Name note: "Kaamkit" was dropped because KaamKit already exists. Always check name.vercel.app, Play and the web.
+
+## 2026-11-30: cloud publishing gate tested
+A change to payment code was blocked; this log entry went through.
