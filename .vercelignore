@@ -8,3 +8,4 @@ wrangler.jsonc
 scripts/add-test-keys.sh
 scripts/sign-android.sh
 .github
+scripts/add-vercel-token.sh
