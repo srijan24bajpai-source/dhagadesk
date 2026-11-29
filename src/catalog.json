@@ -1,0 +1,31 @@
+[
+ {
+  "slug": "duedesk",
+  "name": "DueDesk",
+  "line": "Recover late payments: see the interest a client owes you, keep a list of unpaid invoices, and send the right reminder.",
+  "for": "Freelancers and small businesses",
+  "added": "2026-11-29",
+  "pro": "Formal demand notice and month-by-month interest statement"
+ },
+ {
+  "slug": "form-photo",
+  "name": "Form photo",
+  "line": "Resize a photo or signature to a form's exact pixels and KB. It never leaves your device.",
+  "for": "Exam, PAN and job applicants",
+  "added": "2026-11-29"
+ },
+ {
+  "slug": "upi-qr",
+  "name": "UPI QR",
+  "line": "Make a payment QR with your name, amount and note, then print it or save it.",
+  "for": "Shops, tutors and freelancers",
+  "added": "2026-11-29"
+ },
+ {
+  "slug": "quote-maker",
+  "name": "Quotation maker",
+  "line": "Make a quotation with GST and save it as a PDF from your phone.",
+  "for": "Small businesses and contractors",
+  "added": "2026-11-29"
+ }
+]

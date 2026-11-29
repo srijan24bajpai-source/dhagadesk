@@ -1,0 +1,20 @@
+{
+  "name": "dhagadesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:android": "node scripts/build.mjs --android",
+    "test": "node --test",
+    "dev": "npm run build && node scripts/dev.mjs",
+    "deploy": "npm test && npm run build && vercel deploy --prod --yes"
+  },
+  "devDependencies": {
+    "qrcode-generator": "1.4.4",
+    "wrangler": "4.164.0"
+  }
+}

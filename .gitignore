@@ -1,0 +1,14 @@
+node_modules
+dist
+.vercel
+.env*
+*.jks
+*.keystore
+android/.gradle
+android/**/build
+android/app/src/main/assets
+android/local.properties
+.dev.vars*
+.wrangler
+.DS_Store
+.claude/settings.local.json

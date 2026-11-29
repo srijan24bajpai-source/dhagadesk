@@ -1,0 +1,37 @@
+name: publish
+# pull_request_target uses this file and the guard from main, so a change cannot edit its own checks.
+on:
+  pull_request_target:
+    branches: [main]
+permissions: {}
+concurrency: publish
+jobs:
+  check:
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'claude/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.pull_request.base.sha }}', path: base, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.pull_request.head.sha }}', path: head, fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Only tool files changed
+        working-directory: head
+        env: { BASE: '${{ github.event.pull_request.base.sha }}' }
+        run: node ../base/scripts/guard.mjs "$BASE"
+      - name: Tests and build
+        working-directory: head
+        run: node --test && node scripts/build.mjs
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$SHA"

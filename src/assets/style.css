@@ -1,0 +1,26 @@
+:root{--red:#a3123a;--red-deep:#7d0b2a;--thread:#f5b921;--ink:#1b2559;--text:#222a45;--soft:#5b6484;--page:#fff;--wash:#eef2fa;--line:#cbd4e8;--ok:#0c6b4a;font-family:Mukta,"Noto Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--text);background:var(--page)}
+*{box-sizing:border-box}body{margin:0;background:var(--page)}a{color:var(--red)}
+h1,h2,h3{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.1;color:var(--ink);margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.5vw,3.5rem);font-weight:700;letter-spacing:-.02em}h2{font-size:1.7rem}h3{font-size:1.25rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.top{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;padding-block:14px}
+.brand{font:700 1.5rem "Baloo 2",Mukta,sans-serif;color:var(--red);text-decoration:none;margin-right:auto}.top nav{display:flex;gap:20px;flex-wrap:wrap}.top nav a{color:var(--ink);text-decoration:none;padding:8px 0}.top nav a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.khata{background:var(--red);color:#fff;border-radius:6px 22px 22px 6px;border-left:14px solid var(--red-deep);position:relative;padding:clamp(28px,5vw,60px) clamp(20px,4vw,52px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.khata:before{content:"";position:absolute;inset:10px;border:2px dashed var(--thread);border-radius:3px 16px 16px 3px;pointer-events:none}
+.khata h1{color:#fff}.khata p{max-width:34em}.khata>*{position:relative}
+.leaf{background:#fff;color:var(--text);padding:22px;border-radius:3px}.leaf h2{font-size:1.3rem}
+label{display:block;font-weight:600;margin:0 0 14px;color:var(--ink)}label small{font-weight:400;color:var(--soft);display:block}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:#fff;border:1px solid #7f8bab;border-radius:4px;padding:9px 11px;margin-top:4px;min-height:44px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+button,.btn{font:600 1rem Mukta,system-ui,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:11px 20px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:#2a3880}
+button.quiet{background:var(--wash);color:var(--ink)}button.quiet:hover{background:var(--line)}button:disabled{opacity:.55;cursor:not-allowed}
+.khata .btn{background:var(--thread);color:#33230a}.sum{font:700 2.1rem/1.1 "Baloo 2",Mukta,sans-serif;color:var(--red);margin:0}
+main section{margin:56px 0}.tool{border-top:3px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:center}.tool p{margin:0;max-width:60ch}.tool .meta{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}.panel{background:var(--wash);padding:24px;border-radius:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.msg{min-height:1.5em;margin:10px 0}.bad{color:#a3123a}.good{color:var(--ok)}
+.inv{border-bottom:1px solid var(--line);padding:14px 0}.inv p{margin:0 0 8px}.letter{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:20px;overflow-wrap:anywhere}
+.prose{max-width:68ch}.note{border-left:5px solid var(--thread);padding:4px 0 4px 16px;color:var(--soft)}footer{background:var(--ink);color:#dfe5f7;margin-top:72px;padding:32px 0}footer a{color:#fff;margin-right:18px;display:inline-block;padding:6px 0}
+[hidden]{display:none!important}@media(max-width:760px){.khata,.two{grid-template-columns:minmax(0,1fr)}.tool{grid-template-columns:1fr}main section{margin:40px 0}}@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.panel button.quiet{background:#fff;border:1px solid var(--line)}.panel button.quiet:hover{background:var(--line)}
+.shot{max-width:100%;max-height:420px;height:auto;display:block;background:#fff;border:1px solid var(--line)}.stand{text-align:center;background:#fff;padding:20px;border-radius:3px}.stand .shot{margin:0 auto;border:0;width:min(300px,100%)}.paper{background:#fff;padding:20px;border-radius:3px}.pre{white-space:pre-line;overflow-wrap:anywhere}.num{text-align:right}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}input[type=range]{padding:0}select{height:46px}
+@media print{body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;left:0;top:0;width:100%;border:0}}

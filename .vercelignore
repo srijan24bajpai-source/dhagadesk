@@ -1,0 +1,10 @@
+android
+docs
+loop
+.env*
+.claude
+wrangler.jsonc
+.dev.vars*
+scripts/add-test-keys.sh
+scripts/sign-android.sh
+.github
