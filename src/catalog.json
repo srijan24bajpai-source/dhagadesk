@@ -27,5 +27,12 @@
   "line": "Make a quotation with GST and save it as a PDF from your phone.",
   "for": "Small businesses and contractors",
   "added": "2026-11-29"
+ },
+ {
+  "slug": "rent-receipt",
+  "name": "Rent receipt",
+  "line": "Make monthly rent receipts with the amount in words and save them as one PDF.",
+  "for": "Salaried tenants submitting rent proof",
+  "added": "2026-11-29"
  }
 ]
