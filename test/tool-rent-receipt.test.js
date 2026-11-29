@@ -14,6 +14,6 @@ test('receipts', () => {
   const r = receipts(base); assert.equal(r.length, 12); assert.equal(r[0].month, 'April 2026'); assert.equal(r[11].month, 'March 2027');
   assert.match(r[0].text, /₹15,000 \(Fifteen Thousand Rupees Only\) from A Kumar/); assert.equal(r[0].paidOn, '');
   assert.equal(receipts({ ...base, day: '5', count: 1, pan: 'abcde1234f' })[0].paidOn, '05 April 2026'); assert.equal(receipts({ ...base, pan: 'abcde1234f', count: 1 })[0].pan, 'ABCDE1234F');
-  assert.equal(receipts({ ...base, day: '45', count: 1 })[0].paidOn, '');
+  assert.equal(receipts({ ...base, day: '31', start: '2027-02', count: 1 })[0].paidOn, '28 February 2027'); assert.equal(receipts({ ...base, day: '31', start: '2028-02', count: 1 })[0].paidOn, '29 February 2028'); for (const day of ['45', '0', 'x']) assert.throws(() => receipts({ ...base, day }), RangeError);
   for (const b of [{ tenant: '' }, { landlord: ' ' }, { address: '' }, { amount: '0' }, { amount: '12.5' }, { amount: 'abc' }, { amount: '-3' }, { pan: '12345' }, { tenant: 'x'.repeat(81) }, { start: '' }, { count: 99 }]) assert.throws(() => receipts({ ...base, ...b }), RangeError);
 });

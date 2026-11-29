@@ -32,7 +32,10 @@ export function receipts(v) {
   if (!/^\d{1,9}$/.test(amt) || +amt <= 0) throw new RangeError('Enter monthly rent in whole rupees, like 15000');
   const rent = +amt, words = inWords(rent) + ' Rupees Only';
   const months = monthList(v.start, v.count);
-  const paidOn = (r) => (/^(0?[1-9]|[12]\d|3[01])$/.test(t(v.day)) ? `${String(+v.day).padStart(2, '0')} ${MONTHS[r.month]} ${r.year}` : '');
+  const day = t(v.day);
+  if (day && !/^(0?[1-9]|[12]\d|3[01])$/.test(day)) throw new RangeError('Paid on day must be from 1 to 31');
+  // A short month uses its last day, so 31 never becomes "31 February".
+  const paidOn = (r) => (day ? `${String(Math.min(+day, new Date(Date.UTC(r.year, r.month + 1, 0)).getUTCDate())).padStart(2, '0')} ${MONTHS[r.month]} ${r.year}` : '');
   return months.map((r, i) => ({
     no: i + 1, month: r.label, rent, words, paidOn: paidOn(r), mode: t(v.mode).slice(0, 30), tenant, landlord, address, pan,
     text: `Received ₹${rent.toLocaleString('en-IN')} (${words}) from ${tenant} as rent for ${address} for ${r.label}.`,
