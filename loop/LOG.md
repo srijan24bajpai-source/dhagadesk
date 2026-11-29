@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-11-30: publishing blocked
+Vercel blocked the Rent receipt deployment: the commit author (GitHub srijancreater) has no permission on the Vercel project. Merged on main, not live. Owner must link the accounts. Do not strip git data or change commit authors to get past this.
+
 ## 2026-11-29: Rent receipt (cloud run)
 Why: many salaried tenants submit rent proof to employers around December to March; several vendor sites (ClearTax, NoBroker, Housing.com, Tax2win, BankBazaar) offer generators, so demand exists but evidence is secondary (vendor pages, no volume data). Google autocomplete was blocked from this environment, so wording and volume are unchecked. This tool states no tax rule, rate or deadline: sources disagreed on deadlines (31 Jan vs 31 Dec vs Jan to Mar) and I did not verify the landlord PAN threshold, so the page only says to ask the employer. Sources (one search, not 3 dated sources, so no rule shipped): cleartax.in/save/rent, scripbox.com/plan/download-rent-receipt, tax2win.in/tax-tools/rent-receipt, hexahome.in, calcwise.finance.
 Bank rate check: one search result (BankBazaar) says the repo rate was raised to 5.50% on 7 Oct 2026; DueDesk's bank rate of 5.75% is consistent with that. Single source, owner should confirm on rbi.org.in. Next MPC meeting 2 to 4 Dec 2026 may change it.
