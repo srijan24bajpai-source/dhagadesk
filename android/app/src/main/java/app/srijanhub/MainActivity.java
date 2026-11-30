@@ -1,10 +1,10 @@
-package app.dhagadesk;
+package app.srijanhub;
 import android.app.Activity; import android.content.Intent; import android.net.Uri; import android.os.Bundle;
 import android.view.WindowInsets; import android.webkit.*; import java.io.*; import java.util.*;
 
 /** Shows the bundled tools offline. The app asks for no permissions, including internet. */
 public class MainActivity extends Activity {
-  private static final String HOST = "app.dhagadesk.local";
+  private static final String HOST = "app.srijanhub.local";
   private static final int PICK = 1, SAVE = 2;
   private WebView web; private ValueCallback<Uri[]> picker; private byte[] pending;
   @Override protected void onCreate(Bundle state) {
@@ -13,7 +13,7 @@ public class MainActivity extends Activity {
     web.getSettings().setJavaScriptEnabled(true);
     web.getSettings().setDomStorageEnabled(true);
     web.getSettings().setAllowFileAccess(false);
-    web.addJavascriptInterface(new Bridge(), "DhagaApp");
+    web.addJavascriptInterface(new Bridge(), "HubApp");
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (picker != null) picker.onReceiveValue(null);
@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
       runOnUiThread(() -> { pending = data; try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime).putExtra(Intent.EXTRA_TITLE, name), SAVE); } catch (android.content.ActivityNotFoundException e) { toast("No app here can save files"); } });
     }
     @JavascriptInterface public void print() {
-      runOnUiThread(() -> { android.print.PrintManager m = getSystemService(android.print.PrintManager.class); if (m != null) m.print("Dhagadesk", web.createPrintDocumentAdapter("Dhagadesk"), null); });
+      runOnUiThread(() -> { android.print.PrintManager m = getSystemService(android.print.PrintManager.class); if (m != null) m.print("Srijan Hub", web.createPrintDocumentAdapter("Srijan Hub"), null); });
     }
   }
   private static Uri[] picked(int result, Intent d) {

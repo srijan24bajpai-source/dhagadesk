@@ -1,7 +1,7 @@
 import { buy, finish, restore, pass, refreshConfig } from '/assets/pay.js';
 const $ = (i) => document.getElementById(i);
 const say = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'good' : 'bad'); };
-const done = (p) => say(`Dhagadesk Pro is on until ${new Date(p.expires).toLocaleDateString('en-IN')}. Keep your payment ID: ${p.paymentId}${p.test ? ' (test payment)' : ''}`, true);
+const done = (p) => say(`Srijan Hub Pro is on until ${new Date(p.expires).toLocaleDateString('en-IN')}. Keep your payment ID: ${p.paymentId}${p.test ? ' (test payment)' : ''}`, true);
 const p = pass(); if (p) done(p);
 const returned = location.search.includes('razorpay_payment_link_id');
 finish().then((x) => { if (x) done(x); }).catch((e) => { if (returned) say(`${e.message} You can also use Restore with the payment ID on your receipt.`); });

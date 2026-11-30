@@ -18,7 +18,7 @@ Razorpay may fetch some of this itself, and may ask for a video call with the di
 ## Steps
 1. The director signs up with the company's email and their own phone. Use an ASR email, not one linked to several Razorpay accounts. Do not use the existing UPSC account.
 2. Business type: Private Limited. Exact company name as on the certificate.
-3. Website: https://dhagadesk.vercel.app with the about, contact, pricing, terms, privacy and refunds links. Login needed to pay: No.
+3. Website: https://srijanhub.vercel.app with the about, contact, pricing, terms, privacy and refunds links. Login needed to pay: No.
 4. If a sample invoice is asked for, it comes from the company's accountant.
 5. Complete KYC. The company's bank account receives the money.
 
@@ -30,4 +30,4 @@ Razorpay may fetch some of this itself, and may ask for a video call with the di
 5. Live keys only after approval, commercial hosting and the accountant's advice.
 
 ## Sample Board Resolution points for the company secretary or accountant to draft
-Opening a Razorpay account for dhagadesk.vercel.app; the director authorised to operate it; the company bank account for payouts; use of the company name on Dhagadesk; who handles refunds, tax and complaints.
+Opening a Razorpay account for srijanhub.vercel.app; the director authorised to operate it; the company bank account for payouts; use of the company name on Srijan Hub; who handles refunds, tax and complaints.

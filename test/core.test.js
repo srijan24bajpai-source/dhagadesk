@@ -41,7 +41,7 @@ test('only a complete payment for this product counts', async () => {
   for (const bad of [{ notes: null }, { status: 'created' }, { payments: [] }, { payments: null }, { amount: 100 }, { currency: 'USD' }]) await assert.rejects(paidPass(c, L, fake({}, bad)));
   for (const bad of [{ linkId: '../x' }, {}, { ...L, reference: '' }, { ...L, reference: 'no' }, { paymentId: 'pay_other99' }, { paymentId: '' }]) await assert.rejects(paidPass(c, bad, fake({})));
   assert.equal((await paidPass(c, { paymentId: 'pay_abcdef1' }, fake({ order_id: null, description: '#abcdef1' }))).id, 'pay_abcdef1');
-  await assert.rejects(paidPass(c, { paymentId: 'pay_abcdef1' }, fake({ order_id: 'order_zzz' })), /not for Dhagadesk/);
+  await assert.rejects(paidPass(c, { paymentId: 'pay_abcdef1' }, fake({ order_id: 'order_zzz' })), /not for Srijan Hub/);
   assert.throws(() => licenseFor(c, { id: 'p', created_at: 1 }));
 });
 test('notice', () => {

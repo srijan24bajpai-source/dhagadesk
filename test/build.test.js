@@ -8,6 +8,7 @@ test('web build: pages, internal links and scripts all resolve', () => {
     for (const m of h.matchAll(/(?:href|src)="(\/[^"#]*)/g)) { const u = m[1]; assert.ok(existsSync('dist' + (u.endsWith('/') ? u + 'index.html' : u)), `${f} -> ${u}`); }
   }
 });
+test('old name is gone from the site', () => { for (const f of walk('dist')) if (/\.(html|js|webmanifest|xml|txt)$/.test(f)) assert.ok(!/dhaga/i.test(readFileSync(f, 'utf8')), f); });
 test('contact page has an address', () => assert.match(readFileSync('dist/contact/index.html', 'utf8'), /mailto:[^"]+@/));
 test('android build has no payment code or Pro references', () => {
   execFileSync('node', ['scripts/build.mjs', '--android']);

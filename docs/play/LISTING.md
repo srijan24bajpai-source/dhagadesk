@@ -1,10 +1,10 @@
 # Play Store listing draft
 
-App name: Dhagadesk: work tools
-Package: app.dhagadesk
+App name: Srijan Hub: work tools
+Package: app.srijanhub
 Category: Business. Free, no ads, no in-app purchases.
 Email: asrservices7@gmail.com
-Privacy policy: https://dhagadesk.vercel.app/privacy/
+Privacy policy: https://srijanhub.vercel.app/privacy/
 
 Short description (80 max):
 Photo to exact KB, UPI QR, quotations and late payment interest. Works offline.
@@ -19,7 +19,7 @@ Small tools for everyday work in India, in one app.
 
 The app works offline and asks for no permissions. What you type and the photos you choose stay on your device.
 
-Amounts and dates are estimates, not legal, tax or financial advice. Dhagadesk is not a government app and is not linked to any exam body, bank or UPI app. Source for late payment rules: MSMED Act, 2006 (https://www.indiacode.nic.in). Disputes are filed at https://odr.msme.gov.in.
+Amounts and dates are estimates, not legal, tax or financial advice. Srijan Hub is not a government app and is not linked to any exam body, bank or UPI app. Source for late payment rules: MSMED Act, 2006 (https://www.indiacode.nic.in). Disputes are filed at https://odr.msme.gov.in.
 
 Data safety: no data collected, no data shared. Check Android backup: entries may be in the user's own Google backup.
 Content rating: utility, no user content. Target age: 18 and over. Financial features declaration: calculator only; no loans, payments or banking.

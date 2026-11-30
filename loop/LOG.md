@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-11-30: renamed to Srijan Hub
+The owner chose the name Srijan Hub (was Dhagadesk). Site address is srijanhub.vercel.app and the old address redirects. The Vercel project and GitHub repos keep the name dhagadesk. Checked: .com and .in unregistered, no same-name company in one search; other Srijan software firms and a government SRIJAN portal exist, so a not-a-government-site line was added. No trademark search. Razorpay needs the new address submitted. Released with it: Attendance (cloud), reviewed.
+
 ## 2026-11-30: Attendance (cloud run)
 Why: students ask how many classes they can miss to keep a college's attendance limit. Search (one standard search, Nov 2026) finds many rivals (openeducat, toolisky, onlineresult.in, sahisarkarijobs, totalcalchub), so demand exists but evidence is vendor pages only, with no volume data. Google autocomplete returned nothing from this environment, so wording and volume are unchecked. Name not checked on Google Play or name.vercel.app. The tool states no rule, rate or deadline: the required percentage is typed by the user and the page says to check their own rules (sources disagreed on medical-leave limits, so none is shipped).
 Trend check: the same search surfaced the RBI export-declaration (EDF) rule for freelancers from 1 Oct 2026, with one source saying individuals are carved out; sources are secondary and I could not confirm on RBI, so no tool built. Google Play and Android not checked.

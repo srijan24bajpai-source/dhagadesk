@@ -53,4 +53,4 @@ jobs:
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then echo "::warning::No VERCEL_TOKEN yet. Merged but not live; the Mac will publish it."; exit 0; fi
           npx --yes vercel@60.1.3 deploy --prod --yes >/dev/null
-          curl -fsS https://dhagadesk.vercel.app/api/config >/dev/null && curl -fsS https://dhagadesk.vercel.app/ >/dev/null
+          curl -fsS https://srijanhub.vercel.app/api/config >/dev/null && curl -fsS https://srijanhub.vercel.app/ >/dev/null
