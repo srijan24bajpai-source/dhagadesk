@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-11-30: trends, paid features, first Short
+Cloud rules now ask each run to check trends, new AI and repeated complaints, and the evening run to try for a paid feature. First Short made from real screens, not uploaded. A test refund failed in Razorpay itself ("invalid request sent"); refund stays unchecked.
+
 ## 2026-11-30: release review, Photos to PDF
 Reviewed on the owner's Mac. Fixed: full-size photos kept in memory (now shrunk to 1800 px when opened, encoded one at a time) and photos past 50 dropped without a message. Added docs/RAZORPAY-ASR.md.
 
