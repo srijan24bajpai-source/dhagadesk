@@ -34,5 +34,12 @@
   "line": "Make monthly rent receipts with the amount in words and save them as one PDF.",
   "for": "Salaried tenants submitting rent proof",
   "added": "2026-11-29"
+ },
+ {
+  "slug": "photos-to-pdf",
+  "name": "Photos to PDF",
+  "line": "Join photos or scans into one PDF and keep it under the KB limit a form allows.",
+  "for": "Exam, job and bank form applicants",
+  "added": "2026-11-30"
  }
 ]

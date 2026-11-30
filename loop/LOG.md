@@ -1,5 +1,12 @@
 # Daily log (newest first)
 
+## 2026-11-30: Photos to PDF (cloud run)
+Why: people applying to exam, job and bank forms are asked for documents as one PDF under a KB limit (100, 200, 500 KB or 1 MB). Many vendors target this (smallpdf, Adobe, wps, pdfsimpli, mysarkarinaukri, mb2kb, compressto200kb), so demand exists, but evidence is vendor pages only, with no volume data. Google autocomplete was blocked from this environment, so wording and volume are unchecked. Name not checked on Google Play or name.vercel.app (no access). Complements Form photo. The tool states no tax rule, rate or deadline; the page tells people to check their form's notice.
+Bank rate check (reported first): Bank Rate is 5.75% after the 7 Oct 2026 MPC hike of the repo rate to 5.50% (Bank Rate and MSF 5.75%), per one search answer citing RBI and news pages (moneylife, upstox, drishtiias, oneindia); matches DueDesk's 5.75%. Next MPC meets 2 to 4 Dec 2026 and may change it. I did not open rbi.org.in directly. Owner should confirm.
+Skipped: gratuity or labour-code calculators (sources still mix wage-definition and eligibility claims, state rules unsettled).
+Tested: unit tests (JPEG header parse, PDF xref offsets, page sizes, bad input, size fitting); browser (Chromium) at 375px and 1280px: 2 PNG photos joined into a 2 page A4 PDF of about 195 KB under a 200 KB limit, pdfinfo reads it as valid 2 page A4, a bad file shows a message, limit 5 KB shows a message, no sideways scroll, no console errors.
+Not tested: Android app, real Indian portals accepting the file, PDFs from camera JPEGs with unusual markers (the canvas re-encodes every picture, so only baseline JPEG from the browser is used). No Pro feature (none worth charging for yet).
+
 ## 2026-11-30: release process
 The owner chose GitHub srijan24bajpai-source to publish. Releases are reviewed on the owner's Mac and committed by that account to its private copy (remote `release`), then deployed. Cloud builds merge to srijancreater/dhagadesk and wait for a release.
 

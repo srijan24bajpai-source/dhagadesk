@@ -1,0 +1,8 @@
+<!--title:Photos to PDF under 100 KB or 200 KB--><!--desc:Join photos or scans into one PDF and keep it under the KB limit a form allows. Free, no sign-up, your files stay on your device.-->
+<h1>Photos to PDF</h1><p class="prose">Choose photos of your documents, put them in order and save one PDF that fits the size limit on the form. Your files stay on your device.</p>
+<section class="two"><form id="f"><label>Photos or scans<input id="file" type="file" accept="image/*" multiple></label>
+<div class="grid"><label>Largest size, KB<small>Check your form's notice.</small><input id="max" type="number" min="20" max="20000" value="200"></label><label>Page<select id="page"><option value="1">A4 page with margin</option><option value="0">Same size as the picture</option></select></label></div>
+<ol id="list" class="prose"></ol></form>
+<div class="panel"><h2>Result</h2><p class="msg" id="m" role="status">Choose one or more photos to begin.</p><button id="go" type="button" disabled>Save PDF</button></div></section>
+<section class="prose"><h2>Questions</h2><h3>What counts as 1 KB?</h3><p>1 KB is 1,024 bytes here. The PDF comes out slightly under your largest size.</p><h3>The text looks soft. What can I do?</h3><p>Many pages in a small file leave little room for detail. Take sharp, well lit photos, or raise the limit if the form allows it.</p><h3>Is my document uploaded?</h3><p>No. All the work happens on your device.</p></section>
+<script type="module" src="/tools/photos-to-pdf/app.js"></script>
