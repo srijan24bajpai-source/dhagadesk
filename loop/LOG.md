@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-11-30: release review, Photos to PDF
+Reviewed on the owner's Mac. Fixed: full-size photos kept in memory (now shrunk to 1800 px when opened, encoded one at a time) and photos past 50 dropped without a message. Added docs/RAZORPAY-ASR.md.
+
 ## 2026-11-30: Photos to PDF (cloud run)
 Why: people applying to exam, job and bank forms are asked for documents as one PDF under a KB limit (100, 200, 500 KB or 1 MB). Many vendors target this (smallpdf, Adobe, wps, pdfsimpli, mysarkarinaukri, mb2kb, compressto200kb), so demand exists, but evidence is vendor pages only, with no volume data. Google autocomplete was blocked from this environment, so wording and volume are unchecked. Name not checked on Google Play or name.vercel.app (no access). Complements Form photo. The tool states no tax rule, rate or deadline; the page tells people to check their form's notice.
 Bank rate check (reported first): Bank Rate is 5.75% after the 7 Oct 2026 MPC hike of the repo rate to 5.50% (Bank Rate and MSF 5.75%), per one search answer citing RBI and news pages (moneylife, upstox, drishtiias, oneindia); matches DueDesk's 5.75%. Next MPC meets 2 to 4 Dec 2026 and may change it. I did not open rbi.org.in directly. Owner should confirm.
