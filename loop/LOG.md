@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-11-30: ASR Razorpay account
+Razorpay verified dhagadesk.vercel.app on ASR SERVICES PRIVATE LIMITED's account. Test key swapped. On that account: test payment, return, notice, statement and the general paid route work; tampered pass, wrong payer and the old account's payment are refused. Still to check: restore with the right payer, refund, UPI. Live payments stay off.
+
 ## 2026-11-30: Photo prompt, Exam age, site audit
 Why: Google autocomplete for India completes "ai prompt for" to "photo editing without changing face" and "80s vintage photo", and "age calculator for" to SSC CGL, CHSL, GD, CPO. News (Free Press Journal, Oneindia, TechRepublic, 2026) covers AI photo prompts. Wording evidence, not volume; many rivals exist. Exam rules are typed by the user, never stated.
 Audit fixes: Buy is hidden from visitors while in test mode (owner uses /pricing/?test=1), preview image, short descriptions, 404 page, home-screen icon, Android can pick several photos.
