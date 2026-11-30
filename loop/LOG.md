@@ -1,5 +1,10 @@
 # Daily log (newest first)
 
+## 2026-12-01: Marriage biodata, Leave application
+Why: CAIT projects about 52 lakh weddings from 21 Nov to 15 Dec 2026 (Daily Pioneer, newkerala 20 Nov 2026; a trade-body projection). Google autocomplete for India: "marriage biodata maker free", "biodata for marriage format in hindi", "leave application for school / fever / office / wedding", "application for leave in hindi". Wording, not volume; many rivals exist.
+Tested: unit tests; browser at 375 px: typed HTML shown as text, photo add and remove, Hindi and English, bad dates, no sideways scroll, no console errors. Not tested: printing, Android app, a Hindi reader's review.
+Backlog: 2027 calendar, secret santa draw, wedding budget planner, study timetable, invitation message (all seen in autocomplete).
+
 ## 2026-11-30: renamed to Srijan Hub
 The owner chose the name Srijan Hub (was Dhagadesk). Site address is srijanhub.vercel.app and the old address redirects. The Vercel project and GitHub repos keep the name dhagadesk. Checked: .com and .in unregistered, no same-name company in one search; other Srijan software firms and a government SRIJAN portal exist, so a not-a-government-site line was added. No trademark search. Razorpay needs the new address submitted. Released with it: Attendance (cloud), reviewed.
 

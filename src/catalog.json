@@ -62,5 +62,19 @@
   "line": "See your attendance percentage and how many classes you can miss or must attend to reach your limit.",
   "for": "Students in colleges and schools",
   "added": "2026-11-30"
+ },
+ {
+  "slug": "biodata",
+  "name": "Marriage biodata",
+  "line": "Make a marriage biodata in Hindi or English, with or without a photo, and save it as PDF.",
+  "for": "Families and people looking for a match",
+  "added": "2026-12-01"
+ },
+ {
+  "slug": "leave-letter",
+  "name": "Leave application",
+  "line": "Write a leave application for school, college or office in Hindi or English.",
+  "for": "Students, parents and employees",
+  "added": "2026-12-01"
  }
 ]
