@@ -41,5 +41,19 @@
   "line": "Join photos or scans into one PDF and keep it under the KB limit a form allows.",
   "for": "Exam, job and bank form applicants",
   "added": "2026-11-30"
+ },
+ {
+  "slug": "photo-prompt",
+  "name": "Photo prompt",
+  "line": "Make a clear photo editing prompt for AI apps that asks to keep your face the same.",
+  "for": "Anyone editing photos with AI",
+  "added": "2026-11-30"
+ },
+ {
+  "slug": "exam-age",
+  "name": "Exam age",
+  "line": "Find your exact age on an exam's cutoff date and check it against the notice.",
+  "for": "Exam and job applicants",
+  "added": "2026-11-30"
  }
 ]

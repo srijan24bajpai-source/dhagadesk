@@ -1,5 +1,11 @@
 # Daily log (newest first)
 
+## 2026-11-30: Photo prompt, Exam age, site audit
+Why: Google autocomplete for India completes "ai prompt for" to "photo editing without changing face" and "80s vintage photo", and "age calculator for" to SSC CGL, CHSL, GD, CPO. News (Free Press Journal, Oneindia, TechRepublic, 2026) covers AI photo prompts. Wording evidence, not volume; many rivals exist. Exam rules are typed by the user, never stated.
+Audit fixes: Buy is hidden from visitors while in test mode (owner uses /pricing/?test=1), preview image, short descriptions, 404 page, home-screen icon, Android can pick several photos.
+Tested: unit tests; browser at 375 px and desktop, no console errors or sideways scroll, bad dates, typed HTML shown as text. Not tested: results in AI apps, Android app on a phone.
+Backlog with evidence: signature resize presets, PDF compress to a KB limit (a PDF input, not photos), marriage biodata maker in Hindi and English, attendance 75% calculator, CGPA to percentage (formulas differ by university, so user-entered only).
+
 ## 2026-11-30: trends, paid features, first Short
 Cloud rules now ask each run to check trends, new AI and repeated complaints, and the evening run to try for a paid feature. First Short made from real screens, not uploaded. A test refund failed in Razorpay itself ("invalid request sent"); refund stays unchecked.
 

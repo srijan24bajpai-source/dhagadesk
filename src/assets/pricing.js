@@ -5,7 +5,9 @@ const done = (p) => say(`Dhagadesk Pro is on until ${new Date(p.expires).toLocal
 const p = pass(); if (p) done(p);
 const returned = location.search.includes('razorpay_payment_link_id');
 finish().then((x) => { if (x) done(x); }).catch((e) => { if (returned) say(`${e.message} You can also use Restore with the payment ID on your receipt.`); });
-refreshConfig().then((c) => { $('buy').disabled = !c.enabled; $('buy').textContent = c.enabled ? 'Buy Pro for ₹299' : 'Payments open soon'; $('test').hidden = !(c.enabled && c.test); });
+const tester = new URLSearchParams(location.search).get('test') === '1';
+refreshConfig().then((c) => { if (c.enabled && c.test && !tester) c = { enabled: false }; // visitors cannot pay in test mode
+  $('buy').disabled = !c.enabled; $('buy').textContent = c.enabled ? 'Buy Pro for ₹299' : 'Payments open soon'; $('test').hidden = !(c.enabled && c.test); });
 $('buy').onclick = async () => { $('buy').disabled = true; say('Opening the Razorpay payment page', true); try { await buy(); } catch (e) { say(e.message); } $('buy').disabled = false; };
 $('restore').onsubmit = async (e) => {
   e.preventDefault(); const tell = (t, c) => { $('rm').textContent = t; $('rm').className = 'msg ' + c; };

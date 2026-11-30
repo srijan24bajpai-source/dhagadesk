@@ -18,7 +18,7 @@ public class MainActivity extends Activity {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (picker != null) picker.onReceiveValue(null);
         picker = cb;
-        try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), PICK); return true; }
+        try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE), PICK); return true; }
         catch (android.content.ActivityNotFoundException e) { picker = null; return false; }
       }
     });
@@ -55,11 +55,17 @@ public class MainActivity extends Activity {
       runOnUiThread(() -> { android.print.PrintManager m = getSystemService(android.print.PrintManager.class); if (m != null) m.print("Dhagadesk", web.createPrintDocumentAdapter("Dhagadesk"), null); });
     }
   }
+  private static Uri[] picked(int result, Intent d) {
+    if (result != RESULT_OK || d == null) return null;
+    android.content.ClipData c = d.getClipData();
+    if (c == null) return d.getData() == null ? null : new Uri[]{d.getData()};
+    Uri[] out = new Uri[c.getItemCount()]; for (int i = 0; i < out.length; i++) out[i] = c.getItemAt(i).getUri(); return out;
+  }
   private void toast(String t) { android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show(); }
   @Override protected void onActivityResult(int code, int result, Intent d) {
     super.onActivityResult(code, result, d);
     Uri u = result == RESULT_OK && d != null ? d.getData() : null;
-    if (code == PICK && picker != null) { picker.onReceiveValue(u == null ? null : new Uri[]{u}); picker = null; }
+    if (code == PICK && picker != null) { picker.onReceiveValue(picked(result, d)); picker = null; }
     if (code == SAVE) {
       if (u != null && pending != null) try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(pending); toast("Saved"); } catch (IOException | NullPointerException e) { toast("The file could not be saved"); }
       pending = null;
