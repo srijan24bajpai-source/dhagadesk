@@ -24,6 +24,8 @@ else
   read -r "id?Test key ID (starts rzp_test_): "
 fi
 [[ "$id" =~ '^rzp_test_[A-Za-z0-9]+$' ]] || { echo "That is not a test key ID. Nothing was saved."; exit 1; }
+current=$(curl -s -m 10 https://dhagadesk.vercel.app/api/config | grep -oE 'rzp_[a-z]+_[A-Za-z0-9]+' | head -1) || true
+[[ "$id" != "$current" || "$2" == "--same" ]] || { echo "That is the key Dhagadesk already uses (the old account). Nothing was saved. Use the new file from the ASR account."; exit 1; }
 [[ -n "$secret" ]] || { read -rs "secret?Test key secret (hidden as you paste): "; echo; }
 [[ "$secret" =~ '^[A-Za-z0-9]{16,64}$' ]] || { echo "That secret does not look right. Nothing was saved."; exit 1; }
 code=$(printf 'user = "%s:%s"\n' "$id" "$secret" | curl -s -o /dev/null -w '%{http_code}' -K - 'https://api.razorpay.com/v1/payments?count=1') || code=000
