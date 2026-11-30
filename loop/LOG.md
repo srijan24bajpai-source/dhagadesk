@@ -1,5 +1,11 @@
 # Daily log (newest first)
 
+## 2026-11-30: Attendance (cloud run)
+Why: students ask how many classes they can miss to keep a college's attendance limit. Search (one standard search, Nov 2026) finds many rivals (openeducat, toolisky, onlineresult.in, sahisarkarijobs, totalcalchub), so demand exists but evidence is vendor pages only, with no volume data. Google autocomplete returned nothing from this environment, so wording and volume are unchecked. Name not checked on Google Play or name.vercel.app. The tool states no rule, rate or deadline: the required percentage is typed by the user and the page says to check their own rules (sources disagreed on medical-leave limits, so none is shipped).
+Trend check: the same search surfaced the RBI export-declaration (EDF) rule for freelancers from 1 Oct 2026, with one source saying individuals are carved out; sources are secondary and I could not confirm on RBI, so no tool built. Google Play and Android not checked.
+Bank rate check: not re-checked this run; no RBI source opened. Last log says 5.75% matches DueDesk; owner should confirm after the 2 to 4 Dec MPC.
+Tested: unit tests (limits, below limit, 100% edge, term plan, bad input); browser at 375px and 1280px: result shown, over-attended input shows a message, no sideways scroll, no console errors. Not tested: Android app, Hindi text. No Pro feature (none worth charging for yet; no paid-feature idea with evidence this run).
+
 ## 2026-11-30: ASR Razorpay account
 Razorpay verified dhagadesk.vercel.app on ASR SERVICES PRIVATE LIMITED's account. Test key swapped. On that account: test payment, return, notice, statement and the general paid route work; tampered pass, wrong payer and the old account's payment are refused. Still to check: restore with the right payer, refund, UPI. Live payments stay off.
 
