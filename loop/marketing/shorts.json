@@ -1,0 +1,111 @@
+[
+ {
+  "name": "biodata-short",
+  "path": "/tools/biodata/",
+  "hook": "Need a marriage biodata today?",
+  "scenes": [
+   {
+    "caption": "Fill in what you want to share",
+    "js": "const s=(n,v)=>{const e=document.querySelectorAll('#rows .bline')[n].querySelectorAll('input')[1];e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};s(0,'Asha (example)');s(1,'1 January 2000');s(3,'5 ft 4 in');s(4,'B.Com');s(5,'Accountant');s(6,'Example name');s(9,'Lucknow');s(10,'00000 00000');document.querySelector('#rows').scrollIntoView();"
+   },
+   {
+    "caption": "Your biodata is ready",
+    "js": "$('sheet').scrollIntoView({block:'center'});",
+    "check": "$('sheet').innerText.includes('Asha')&&!$('pr').disabled"
+   },
+   {
+    "caption": "Switch to Hindi in one tap",
+    "js": "$('lang').value='hi';$('lang').onchange();$('sheet').scrollIntoView({block:'center'});",
+    "check": "$('sheet').innerText.includes('बायोडाटा')"
+   }
+  ],
+  "end": "Free. Nothing is uploaded.",
+  "note": "Leave out anything you don't want forwarded."
+ },
+ {
+  "name": "leave-short",
+  "path": "/tools/leave-letter/",
+  "hook": "Need a leave application?",
+  "scenes": [
+   {
+    "caption": "Pick the reason and dates",
+    "js": "$('name').value='Asha (example)';$('to').value='principal';$('why').value='fever';$('f').oninput();scrollTo(0,0);"
+   },
+   {
+    "caption": "Get it in English",
+    "js": "$('out').scrollIntoView({block:'center'});",
+    "check": "$('out').innerText.includes('I have a fever')"
+   },
+   {
+    "caption": "Or in Hindi",
+    "js": "$('lang').value='hi';$('lang').onchange();$('out').scrollIntoView({block:'center'});",
+    "check": "$('out').innerText.includes('बुखार')"
+   }
+  ],
+  "end": "Copy it or send it on WhatsApp",
+  "note": "Free. Give the true reason."
+ },
+ {
+  "name": "photo-prompt-short",
+  "path": "/tools/photo-prompt/",
+  "hook": "AI changed your face in the photo?",
+  "scenes": [
+   {
+    "caption": "Pick a look",
+    "js": "$('style').value='eighties';$('light').value='golden';$('f').oninput();scrollTo(0,0);"
+   },
+   {
+    "caption": "Ask it to keep your face the same",
+    "js": "$('keep').scrollIntoView({block:'center'});",
+    "check": "$('keep').checked"
+   },
+   {
+    "caption": "Copy the prompt",
+    "js": "$('out').scrollIntoView({block:'center'});",
+    "check": "$('out').innerText.includes('Keep my face exactly')"
+   }
+  ],
+  "end": "Paste it in your AI photo app",
+  "note": "AI can still change a face. Compare it with your photo."
+ },
+ {
+  "name": "exam-age-short",
+  "path": "/tools/exam-age/",
+  "hook": "Too old for the exam? Check in seconds",
+  "scenes": [
+   {
+    "caption": "Enter your birth date and the cutoff date",
+    "js": "$('dob').value='2000-01-15';$('on').value='2026-08-01';$('min').value='18';$('max').value='32';$('f').oninput();scrollTo(0,0);"
+   },
+   {
+    "caption": "See your exact age",
+    "js": "$('a').scrollIntoView({block:'center'});",
+    "check": "$('a').innerText.includes('26 years')"
+   }
+  ],
+  "end": "Free age check",
+  "note": "Example limits. Use your own exam notice."
+ },
+ {
+  "name": "form-photo-short",
+  "path": "/tools/form-photo/",
+  "hook": "Form rejected your photo size?",
+  "scenes": [
+   {
+    "caption": "Pick your photo",
+    "js": "const k=document.createElement('canvas');k.width=2400;k.height=3000;const x=k.getContext('2d');x.fillStyle='#dfe8f5';x.fillRect(0,0,2400,3000);x.fillStyle='#1b2559';x.beginPath();x.ellipse(1200,3000,1000,900,0,0,7);x.fill();x.fillStyle='#c98d62';x.fillRect(1030,1750,340,420);x.beginPath();x.ellipse(1200,1300,520,650,0,0,7);x.fill();x.fillStyle='#231a16';x.beginPath();x.ellipse(1200,960,560,400,0,Math.PI,0);x.fill();x.beginPath();x.arc(1000,1290,46,0,7);x.arc(1400,1290,46,0,7);x.fill();x.strokeStyle='#7a3d2c';x.lineWidth=26;x.beginPath();x.arc(1200,1500,190,.35,Math.PI-.35);x.stroke();const b=await new Promise(r=>k.toBlob(r,'image/jpeg',.95));const dt=new DataTransfer();dt.items.add(new File([b],'my-photo.jpg',{type:'image/jpeg'}));$('file').files=dt.files;$('file').dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,2500));scrollTo(0,0);"
+   },
+   {
+    "caption": "Type the size your form asks for",
+    "js": "$('w').scrollIntoView({block:'center'});"
+   },
+   {
+    "caption": "It fits the limit",
+    "js": "document.querySelector('.panel').scrollIntoView({block:'center'});",
+    "check": "/^413 × 531 px/.test($('m').innerText)&&parseFloat($('m').innerText.split(', ')[1])<=50"
+   }
+  ],
+  "end": "Free. Your photo stays on your device.",
+  "note": "Check your form's notice for the right size."
+ }
+]

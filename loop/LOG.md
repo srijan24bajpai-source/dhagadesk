@@ -5,6 +5,8 @@ Why: backlog item with seasonal timing (Christmas in 3 weeks). Evidence is thin:
 Bank rate check: search shows Bank Rate 5.75% after the 7 Oct 2026 hike (BankBazaar, RBI MPC release); matches DueDesk. RBI MPC meets 2 to 4 Dec 2026, so it may change; owner should confirm after.
 Tested: 6 new unit tests (names, pairs, valid draws over 300 runs, 3 people, impossible rules, 60 people); browser (Chromium, built site) at 375 px and 1280 px: typed HTML shown as text, reveal and hide work, bad input shows a message, no sideways scroll, no console errors. Not tested: copy button on a real phone, Android app, Hindi text.
 Trend note: no tragedies, elections or health topics used.
+## 2026-12-01: video maker
+scripts/shorts.mjs records silent vertical videos from the live tools (specs in loop/marketing/shorts.json) and stops if a caption's claim is not true on the page. Five made, none uploaded. The first deploy today failed with "Not authorized" and passed on a plain retry.
 
 ## 2026-12-01: Marriage biodata, Leave application
 Why: CAIT projects about 52 lakh weddings from 21 Nov to 15 Dec 2026 (Daily Pioneer, newkerala 20 Nov 2026; a trade-body projection). Google autocomplete for India: "marriage biodata maker free", "biodata for marriage format in hindi", "leave application for school / fever / office / wedding", "application for leave in hindi". Wording, not volume; many rivals exist.
