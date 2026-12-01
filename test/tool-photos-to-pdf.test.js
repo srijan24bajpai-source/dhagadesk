@@ -20,7 +20,7 @@ test('page size: A4 or same as picture', () => {
   assert.match(text(buildPdf([{ jpeg: jpg(800, 400) }], { a4: false })), /MediaBox \[0 0 600 300\]/);
 });
 test('bad page lists are refused', () => {
-  for (const b of [[], null, 'x', Array(51).fill({ jpeg: jpg() }), [{ jpeg: new Uint8Array(3) }], [{}]]) assert.throws(() => buildPdf(b));
+  for (const b of [[], null, 'x', Array(61).fill({ jpeg: jpg() }), [{ jpeg: new Uint8Array(3) }], [{}]]) assert.throws(() => buildPdf(b));
 });
 test('fitPdf picks the best quality under the limit', async () => {
   const make = async (q) => new Uint8Array(Math.round(q * 100000)); const r = await fitPdf(make, 50000);

@@ -10,6 +10,7 @@ async function make() {
   try {
     const s = spec(); checkSpec(s);
     if (!img) return;
+    say('Working');
     c.width = s.w; c.height = s.h; g.fillStyle = '#fff'; g.fillRect(0, 0, s.w, s.h); g.imageSmoothingQuality = 'high';
     const k = Math.max(s.w / img.width, s.h / img.height) * +$('zoom').value, dw = img.width * k, dh = img.height * k;
     g.drawImage(img, (s.w - dw) / 2 + ((dw - s.w) / 2) * +$('x').value, (s.h - dh) / 2 + ((dh - s.h) / 2) * +$('y').value, dw, dh);

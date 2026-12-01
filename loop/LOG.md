@@ -1,5 +1,10 @@
 # Daily log (newest first)
 
+## 2026-12-01: PDF size, Signature
+Why: Google autocomplete for India: "pdf compress to 200kb / 100kb / 500kb", "signature resize 10 to 20 kb", "signature resize for ssc chsl". Wording, not volume; many rivals upload the file, these do not.
+PDF size renders pages with Mozilla pdf.js 4.10.38 (Apache 2.0, in src/assets/pdfjs, scripting off) and rebuilds them as pictures; the page says text, links and digital signatures are lost.
+Tested: unit tests; browser: 7.3 MB three-page scan to 469.9 KB and 196.9 KB under 500 and 200 KB limits, page size kept, a text PDF renders, bad file and impossible limit handled; signature on shaded paper cleaned to white and fitted, 2 KB limit and impossible size handled; 375 px. Not tested: locked PDFs, Android app, real portals, real signatures.
+
 ## 2026-12-01: fun tools separated
 The owner wants Srijan Hub practical only. Secret Santa moved to Srijan Fun (srijanfun.vercel.app), off the hub's list, sitemap and Android app. Remove "secret santa" from the backlog; keep practical ideas.
 

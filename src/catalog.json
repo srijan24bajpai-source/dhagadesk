@@ -83,5 +83,19 @@
   "line": "Draw Secret Santa names on one phone, skip couples, and let each person see only their own match.",
   "for": "Offices, families and friend groups",
   "added": "2026-12-01"
+ },
+ {
+  "slug": "pdf-size",
+  "name": "PDF size",
+  "line": "Make a scanned PDF fit the KB limit on an exam, job or bank form.",
+  "for": "Exam, job and bank form applicants",
+  "added": "2026-12-01"
+ },
+ {
+  "slug": "signature",
+  "name": "Signature",
+  "line": "Clean a photo of your signature to white and fit a form's exact pixels and KB.",
+  "for": "Exam, PAN and job applicants",
+  "added": "2026-12-01"
  }
 ]

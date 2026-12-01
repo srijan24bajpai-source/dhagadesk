@@ -23,9 +23,9 @@ export function jpegInfo(b) {
 }
 const enc = (s) => Uint8Array.from(s, (c) => c.charCodeAt(0) & 255);
 const num = (x) => String(Math.round(x * 100) / 100);
-// pages: [{ jpeg: Uint8Array }]; a4: fit each picture on an A4 page with a margin, else page = picture size (96 px per inch).
+// pages: [{ jpeg: Uint8Array }]; a4: fit each picture on an A4 page with a margin, else page = picture size (96 px per inch), or pw by ph points when given.
 export function buildPdf(pages, { a4 = true } = {}) {
-  if (!Array.isArray(pages) || pages.length < 1 || pages.length > 50) throw new RangeError('Choose from 1 to 50 pictures');
+  if (!Array.isArray(pages) || pages.length < 1 || pages.length > 60) throw new RangeError('Choose from 1 to 60 pictures');
   const parts = [], offs = []; let len = 0;
   const put = (x) => { const u = typeof x === 'string' ? enc(x) : x; parts.push(u); len += u.length; };
   const obj = (n, head, stream) => { offs[n] = len; put(`${n} 0 obj\n${head}`); if (stream) { put('\nstream\n'); put(stream); put('\nendstream'); } put('\nendobj\n'); };
@@ -36,7 +36,7 @@ export function buildPdf(pages, { a4 = true } = {}) {
     const { w, h, n } = jpegInfo(p.jpeg), id = 3 + k * 3;
     let pw, ph, dw, dh, x, y;
     if (a4) { [pw, ph] = A4; const s = Math.min((pw - 40) / w, (ph - 40) / h); dw = w * s; dh = h * s; x = (pw - dw) / 2; y = (ph - dh) / 2; }
-    else { pw = w * 0.75; ph = h * 0.75; dw = pw; dh = ph; x = 0; y = 0; }
+    else { pw = p.pw > 0 ? p.pw : w * 0.75; ph = p.ph > 0 ? p.ph : h * 0.75; dw = pw; dh = ph; x = 0; y = 0; }
     obj(id, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${num(pw)} ${num(ph)}] /Resources << /XObject << /Im0 ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`);
     const c = `q ${num(dw)} 0 0 ${num(dh)} ${num(x)} ${num(y)} cm /Im0 Do Q`;
     obj(id + 1, `<< /Length ${c.length} >>`, enc(c));
