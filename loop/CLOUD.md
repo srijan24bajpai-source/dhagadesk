@@ -1,6 +1,7 @@
 # Cloud run rules (override PLAYBOOK.md where they differ)
 
 - One new tool per run. If no idea has evidence, improve an existing tool other than DueDesk, or write nothing.
+- Srijan Hub is for practical tools only (the owner's rule, 1 Dec 2026): forms, documents, work, money, study, safety, using AI well. Games, quizzes, draws, jokes and seasonal fun do not belong, however popular. Do not build fun tools unless the owner asks; those use a slug starting fun- and appear only on Srijan Fun. A trend counts only if a practical tool helps people with it.
 - Each run, look at three things before choosing: what is trending in India this week, what is new in AI that ordinary people ask about, and which repeated complaint has no good free tool. Log what you saw with sources. A trend only counts if a tool can help with it; never use tragedies, elections, religion, celebrities or health scares.
 - The evening run tries first for a tool, or an improvement to a tool other than DueDesk, with a paid feature that saves a business real time. If there is none, say why in the log.
 - Marketing drafts include one original Short script of 20 to 30 seconds showing the tool working. No copied clips, music, voices or fake reviews.

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { parseNames, parsePairs, draw, note } from '../src/tools/secret-santa/santa.js';
+import { parseNames, parsePairs, draw, note } from '../src/tools/fun-secret-santa/santa.js';
 const N = ['Asha', 'Ravi', 'Meena', 'Karan', 'Zoya', 'Dev'];
 test('names are cleaned and checked', () => {
   assert.deepEqual(parseNames(' Asha \r\n\nRavi  Kumar\nMeena'), ['Asha', 'Ravi Kumar', 'Meena']);

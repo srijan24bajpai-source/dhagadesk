@@ -1,4 +1,4 @@
-import { parseNames, parsePairs, draw, note } from '/tools/secret-santa/santa.js';
+import { parseNames, parsePairs, draw, note } from '/tools/fun-secret-santa/santa.js';
 const $ = (i) => document.getElementById(i); let result = [];
 function hide() { $('shown').hidden = true; $('out').textContent = ''; }
 function show(p) { $('out').textContent = note({ ...p, budget: $('budget').value, date: $('date').value }); $('shown').hidden = false; $('m').textContent = 'Read it, then press Hide before passing the phone.'; $('m').className = 'msg'; }

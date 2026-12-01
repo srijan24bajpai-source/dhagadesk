@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-12-01: fun tools separated
+The owner wants Srijan Hub practical only. Secret Santa moved to Srijan Fun (srijanfun.vercel.app), off the hub's list, sitemap and Android app. Remove "secret santa" from the backlog; keep practical ideas.
+
 ## 2026-12-01 (cloud run 2): Secret Santa
 Why: backlog item with seasonal timing (Christmas in 3 weeks). Evidence is thin: India launches found were from Dec 2025 (IGP "Find My Santa", ElfDesk, Free Press Journal), nothing dated within 60 days, and no volume data. Google autocomplete returned nothing from this environment. Wedding budget planner also looked: rivals WeddingWire, Vedding, Calcnook exist; skipped as it needs rates I cannot verify. The tool states no rule, rate or deadline. Name not checked on Google Play or name.vercel.app. No Pro feature (none worth charging for yet).
 Bank rate check: search shows Bank Rate 5.75% after the 7 Oct 2026 hike (BankBazaar, RBI MPC release); matches DueDesk. RBI MPC meets 2 to 4 Dec 2026, so it may change; owner should confirm after.
