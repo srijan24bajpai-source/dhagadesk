@@ -107,5 +107,45 @@
   ],
   "end": "Free. Your photo stays on your device.",
   "note": "Check your form's notice for the right size."
+ },
+ {
+  "name": "pdf-size-short",
+  "path": "/tools/pdf-size/",
+  "hook": "PDF too large for the form?",
+  "scenes": [
+   {
+    "caption": "Pick your scanned PDF",
+    "js": "const {buildPdf}=await import('/tools/photos-to-pdf/pdf.js');const k=document.createElement('canvas');k.width=1800;k.height=2500;const x=k.getContext('2d');x.fillStyle='#f4f1ea';x.fillRect(0,0,1800,2500);x.fillStyle='#222';x.font='700 84px sans-serif';x.fillText('Example certificate',420,260);x.font='44px sans-serif';for(let y=420;y<2300;y+=72)x.fillText('Example document text, line '+Math.round(y/72),160,y);const q=x.getImageData(0,0,1800,2500);for(let i=0;i<q.data.length;i+=4){const n=(Math.random()-.5)*22;q.data[i]+=n;q.data[i+1]+=n;q.data[i+2]+=n}x.putImageData(q,0,0);const j=new Uint8Array(await (await new Promise(r=>k.toBlob(r,'image/jpeg',.95))).arrayBuffer());const dt=new DataTransfer();dt.items.add(new File([buildPdf([{jpeg:j}])],'certificate.pdf',{type:'application/pdf'}));$('file').files=dt.files;$('file').dispatchEvent(new Event('change'));scrollTo(0,0);"
+   },
+   {
+    "caption": "Type the limit on your form",
+    "js": "$('max').value='200';$('max').scrollIntoView({block:'center'});"
+   },
+   {
+    "caption": "Now it fits",
+    "js": "$('f').requestSubmit();for(let i=0;i<100;i++){await new Promise(r=>setTimeout(r,250));if(!$('make').disabled)break}document.querySelector('.panel').scrollIntoView();",
+    "check": "parseFloat($('m').innerText.split('is now ')[1])<=200&&!$('go').disabled"
+   }
+  ],
+  "end": "Free. Your file stays on your device.",
+  "note": "Pages become pictures. Don't use it for digitally signed files."
+ },
+ {
+  "name": "signature-short",
+  "path": "/tools/signature/",
+  "hook": "Signature photo looks grey?",
+  "scenes": [
+   {
+    "caption": "Photograph your signature",
+    "js": "const k=document.createElement('canvas');k.width=3000;k.height=2000;const x=k.getContext('2d');const gr=x.createLinearGradient(0,0,3000,2000);gr.addColorStop(0,'#e8e2d6');gr.addColorStop(1,'#b9b2a6');x.fillStyle=gr;x.fillRect(0,0,3000,2000);x.strokeStyle='#14184a';x.lineWidth=26;x.lineCap='round';x.beginPath();x.moveTo(800,1100);x.bezierCurveTo(1000,500,1200,1500,1400,900);x.bezierCurveTo(1600,500,1700,1400,2200,950);x.stroke();const b=await new Promise(r=>k.toBlob(r,'image/jpeg',.92));const dt=new DataTransfer();dt.items.add(new File([b],'signature-photo.jpg',{type:'image/jpeg'}));$('file').files=dt.files;$('file').dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,3000));scrollTo(0,0);"
+   },
+   {
+    "caption": "Clean, cropped and the right size",
+    "js": "document.querySelector('.panel').scrollIntoView({block:'center'});",
+    "check": "/^280 × 120 px/.test($('m').innerText)&&!$('go').disabled"
+   }
+  ],
+  "end": "Free. It stays on your device.",
+  "note": "Use only your own signature. Check your form's size."
  }
 ]
