@@ -96,3 +96,7 @@ Added: kit page, photo with name and date, photo and signature together, PDF to 
 Changed: largest size now uses 1,000 bytes per KB in all file tools, so files pass sites that count either way.
 Tested: unit tests, and real files in the browser at 375 px: sizes and pixels read back from saved files, merge order, bad files, typed HTML, no sideways scroll, all kit links 200.
 Not tested: saving in the Android app; locked PDFs in merge and PDF to JPG.
+
+## 2026-12-01: Play internal test
+Build 1 (0.1.0) went to internal testing under the personal account SupremeCreator24, by owner choice. The app is Free. No payment code inside. Not tested: photo picking, saving and printing on a phone. Upload key is the owner's, in ~/keystores/srijanhub. Next upload needs versionCode 2.
+Also: a live Razorpay payment link for 5,500 (one customer) was made for the one-page website offer; nothing posted.
