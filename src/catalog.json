@@ -76,5 +76,12 @@
   "line": "Write a leave application for school, college or office in Hindi or English.",
   "for": "Students, parents and employees",
   "added": "2026-12-01"
+ },
+ {
+  "slug": "secret-santa",
+  "name": "Secret Santa",
+  "line": "Draw Secret Santa names on one phone, skip couples, and let each person see only their own match.",
+  "for": "Offices, families and friend groups",
+  "added": "2026-12-01"
  }
 ]
