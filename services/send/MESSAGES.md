@@ -3,7 +3,7 @@
 Goal: 2 sales at ₹5,500 = ₹11,000. Ask 30 people you know who own or know a shop, tuition, salon, clinic, gym, caterer or repair service. Call the closest 10 first. Don't message strangers in bulk; WhatsApp can block the number.
 
 ## 1. Someone you know (WhatsApp, Hindi)
-नमस्ते! मैं छोटे बिज़नेस के लिए वेबसाइट बना रहा/रही हूँ: सेवाएँ, दाम, फ़ोटो, समय, WhatsApp और कॉल बटन। ₹5,500 एक बार। पहले पेज देखिए, पसंद आए तभी पैसे दीजिए। आपके लिए या आपके किसी जानने वाले के लिए बना दूँ? सैंपल भेज रहा/रही हूँ।
+नमस्ते! हम छोटे बिज़नेस के लिए वेबसाइट बनाते हैं: सेवाएँ, दाम, फ़ोटो, समय, WhatsApp और कॉल बटन। ₹5,500 एक बार। पहले पेज देखिए, पसंद आए तभी पैसे दीजिए। आपके लिए या आपके किसी जानने वाले के लिए बना दें? सैंपल भेज रहे हैं।
 
 ## 2. Someone you know (WhatsApp, English)
 Hi! I'm making one-page websites for small businesses: services, prices, photos, timings, WhatsApp and call buttons. ₹5,500, one time. You see the page first and pay only if you like it. Shall I make one for you, or for someone you know? Sending a sample.
