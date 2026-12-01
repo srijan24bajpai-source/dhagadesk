@@ -7,15 +7,25 @@ Email: asrservices7@gmail.com
 Privacy policy: https://srijanhub.vercel.app/privacy/
 
 Short description (80 max):
-Photo to exact KB, UPI QR, quotations and late payment interest. Works offline.
+Form photo, signature, PDF and marks tools, UPI QR, quotations. Works offline.
 
 Full description:
 Small tools for everyday work in India, in one app.
 
-- Form photo: make a photo or signature match a form's exact pixels and KB
-- UPI QR: make a payment QR with your name, amount and note
-- Quotation maker: GST worked out line by line, saved as PDF
-- DueDesk: see when an invoice was due under the MSMED Act, the interest so far, and the reminder to send
+Exam and job forms
+- Photo or signature to a form's exact pixels and KB, thumb impression and declaration too
+- Name and date on a photo, or photo and signature in one picture
+- Photos to PDF, merge PDF, smaller PDF, PDF to JPG
+- Exact age on a cutoff date, marks percentage, cm to pixels
+
+Letters
+- Leave application and marriage biodata in Hindi or English, rent receipts
+
+Work and study
+- Payment QR with your name and amount
+- Quotation with GST, saved as PDF
+- DueDesk: interest on a late invoice and the reminder to send
+- Attendance, and prompts for AI photo apps
 
 The app works offline and asks for no permissions. What you type and the photos you choose stay on your device.
 
