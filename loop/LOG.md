@@ -1,5 +1,11 @@
 # Daily log (newest first)
 
+## 2026-12-01 (cloud run 3): Resume maker
+Why: no strong evidence this run, so judged as a repeated need with no good free tool. A search (Dec 2026) shows many Indian resume builders (WorkIndia, GoodSpace, Masai School list, Shashiworks, StylingCV, jobrise), and Shashiworks and StylingCV say "free" often means a watermark or a paywall at download. These are vendor or blog pages, no volume data, none independent. Google autocomplete returned nothing from this environment. Name not checked on Google Play or name.vercel.app. The tool states no rule, rate or deadline; its tips are general advice, not employer scores. No Pro feature (none worth charging for yet; no paid idea with evidence).
+Other searches: AI news found only Nov 2025 free-plan offers (ChatGPT Go, Gemini, Perplexity), nothing new within 60 days; deadlines found (FAST-DS 31 Dec 2026, MCA filings) are tax/company matters, single sources, not built.
+Bank rate check (reported first): RBI bulletin and MPC release in search say Bank Rate 5.75% after the 7 Oct 2026 hike (repo 5.50%); matches DueDesk. Some pages show 5.25% / 5.50%, which look like an earlier meeting. MPC meets 2 to 4 Dec 2026 and may change it; owner should confirm after.
+Tested: unit tests (cleaning, skills, bullets, tips, bad email and phone, limits, typed HTML kept as text); browser (Chromium, built site) at 375 px and 1280 px: bad email shows a message, typed HTML shown as text with no injected image, no sideways scroll, no console errors. Not tested: real print or PDF output, Android app, Hindi names, real job sites reading the PDF.
+
 ## 2026-12-01: PDF size, Signature
 Why: Google autocomplete for India: "pdf compress to 200kb / 100kb / 500kb", "signature resize 10 to 20 kb", "signature resize for ssc chsl". Wording, not volume; many rivals upload the file, these do not.
 PDF size renders pages with Mozilla pdf.js 4.10.38 (Apache 2.0, in src/assets/pdfjs, scripting off) and rebuilds them as pictures; the page says text, links and digital signatures are lost.

@@ -158,5 +158,13 @@
   "for": "Exam, admission and job applicants",
   "added": "2026-12-01",
   "group": "forms"
+ },
+ {
+  "slug": "resume",
+  "name": "Resume maker",
+  "line": "Make a clean one column resume with no photo or watermark, get tips on what is missing and save it as PDF.",
+  "for": "Freshers and job seekers",
+  "added": "2026-12-01",
+  "group": "letters"
  }
 ]
