@@ -147,5 +147,47 @@
   ],
   "end": "Free. It stays on your device.",
   "note": "Use only your own signature. Check your form's size."
+ },
+ {
+  "name": "exam-kit-short",
+  "path": "/exam-form-kit/",
+  "hook": "Filling an exam form?",
+  "scenes": [
+   {
+    "caption": "Type your notice's sizes once",
+    "js": "scrollTo(0,0);",
+    "check": "document.querySelectorAll('#kit a').length===4"
+   },
+   {
+    "caption": "Make each file and tick it off",
+    "js": "document.querySelectorAll('#kit input[type=checkbox]')[0].click();document.querySelectorAll('#kit input[type=checkbox]')[1].click();document.querySelectorAll('#kit li')[1].scrollIntoView();",
+    "check": "document.querySelectorAll('#kit input:checked').length===2"
+   },
+   {
+    "caption": "PDF, JPG, age and marks too",
+    "js": "document.querySelectorAll('main section')[2].scrollIntoView();",
+    "check": "!!document.querySelector('a[href=\"/tools/pdf-merge/\"]')"
+   }
+  ],
+  "end": "Free. Files stay on your device.",
+  "note": "Not linked to any exam body. Check your own notice."
+ },
+ {
+  "name": "name-date-short",
+  "path": "/tools/photo-name-date/?w=300&h=400&min=20&max=50",
+  "hook": "Form wants name and date on your photo?",
+  "scenes": [
+   {
+    "caption": "Choose your photo",
+    "js": "const k=document.createElement('canvas');k.width=900;k.height=1200;const x=k.getContext('2d');x.fillStyle='#e9eef7';x.fillRect(0,0,900,1200);x.fillStyle='#1b2559';x.beginPath();x.ellipse(450,1130,380,330,0,0,7);x.fill();x.fillStyle='#c99a7a';x.beginPath();x.ellipse(450,510,190,245,0,0,7);x.fill();x.fillStyle='#2b1d16';x.beginPath();x.ellipse(450,370,205,150,0,Math.PI,0);x.fill();const b=await new Promise(r=>k.toBlob(r,'image/jpeg',.92));const dt=new DataTransfer();dt.items.add(new File([b],'photo.jpg',{type:'image/jpeg'}));$('file').files=dt.files;$('file').dispatchEvent(new Event('change'));$('name').value='Asha (example)';$('date').value='2026-12-01';await new Promise(r=>setTimeout(r,800));$('name').dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,1500));scrollTo(0,0);"
+   },
+   {
+    "caption": "Name, date and size, done",
+    "js": "document.querySelector('.panel').scrollIntoView({block:'center'});",
+    "check": "/^300 × 400 px/.test($('m').innerText)&&!$('go').disabled"
+   }
+  ],
+  "end": "Free. It stays on your device.",
+  "note": "Add it only if your notice asks for it."
  }
 ]
