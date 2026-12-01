@@ -1,0 +1,6 @@
+import { percent, cgpa } from '/tools/marks-percent/marks.js';
+const $ = (i) => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; }; let rows = Array.from({ length: 5 }, () => ({ got: '', max: '100' }));
+function form() { $('rows').replaceChildren(...rows.map((r, i) => el('div', { className: 'grid' }, ...[['got', `Subject ${i + 1} marks`], ['max', 'Out of']].map(([k, l]) => el('label', {}, l, el('input', { value: r[k], inputMode: 'decimal', oninput: (e) => { r[k] = e.target.value; draw(); } })))))); }
+function draw() { $('a').textContent = $('t').textContent = ''; try { const r = percent(rows.filter((x) => x.got.trim() !== '')); $('a').textContent = r.two + '%'; $('t').textContent = `${r.got} out of ${r.max}${r.rounded !== r.two ? `. Rounded: ${r.rounded}%` : ''}`; $('m').textContent = ''; } catch (e) { $('m').textContent = e.message; } }
+$('add').onclick = () => { if (rows.length < 30) { rows.push({ got: '', max: '100' }); form(); } }; $('f').onsubmit = $('g').onsubmit = (e) => e.preventDefault();
+$('g').oninput = () => { $('cp').textContent = ''; try { $('cp').textContent = cgpa($('c').value, $('k').value) + '%'; $('cm').textContent = ''; } catch (e) { $('cm').textContent = e.message; } }; form(); draw();

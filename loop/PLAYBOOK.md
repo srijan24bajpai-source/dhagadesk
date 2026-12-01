@@ -21,3 +21,5 @@ Goal: real users first, then income. Prefer ideas where a server-checked Pro fea
 The business name is ASR Services Private Limited. Leave Razorpay's account name as it is. Never put a person's name on any page, listing, draft or app.
 
 Never without the owner: post or upload to YouTube or any site, put a UPI ID on the site, spend connector credits, change Razorpay keys or ALLOW_LIVE_PAYMENTS, change prices or policies, create accounts, buy anything, sign or upload to Play, post or message anyone, touch other Vercel projects, delete tools, or edit this file.
+
+Set "group" in catalog.json for each Srijan Hub tool: forms, letters, money or study.

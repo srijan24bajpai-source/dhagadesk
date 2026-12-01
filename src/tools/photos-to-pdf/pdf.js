@@ -58,5 +58,5 @@ export async function fitPdf(make, maxBytes) {
 }
 export function checkLimit(kb) {
   if (!Number.isFinite(kb) || kb < 20 || kb > 20000) throw new RangeError('Largest size must be from 20 to 20000 KB');
-  return Math.floor(kb * 1024);
+  return Math.floor(kb * 1000);
 }

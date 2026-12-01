@@ -1,0 +1,6 @@
+<!--title:Marks percentage calculator, 10th, 12th, degree--><!--desc:Add your subjects to get total marks and percentage to two decimals, or change CGPA to percentage with your university's rule. Free.-->
+<h1>Marks percentage</h1><p class="prose">Get your total and percentage to two decimals, the way forms ask for it.</p>
+<section class="two"><form id="f"><div id="rows"></div><button type="button" class="quiet" id="add">Add subject</button></form><div class="panel"><h2>Your percentage</h2><p class="sum" id="a" aria-live="polite"></p><p id="t"></p><p class="msg" id="m" role="status">Enter your marks.</p></div></section>
+<section class="two"><form id="g"><h2>CGPA to percentage</h2><div class="grid"><label>CGPA<input id="c" inputmode="decimal"></label><label>Multiply by<small>From your university's rule or marksheet</small><input id="k" inputmode="decimal"></label></div></form><div class="panel"><p class="sum" id="cp" aria-live="polite"></p><p class="msg" id="cm" role="status">Enter both numbers.</p></div></section>
+<section class="prose"><h2>Good to know</h2><p>Some notices say not to round up, so the first figure is cut at two decimals. Check whether your form counts all subjects or only the best ones, and use your university's own CGPA rule. Nothing is saved.</p></section>
+<script type="module" src="/tools/marks-percent/app.js"></script>

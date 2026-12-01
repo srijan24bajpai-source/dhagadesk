@@ -6,11 +6,14 @@ const EMAIL = 'asrservices7@gmail.com'; // public contact address, approved by t
 const isFun = (slug) => String(slug).startsWith('fun-'), HUB = 'https://srijanhub.vercel.app', FUN = 'https://srijanfun.vercel.app'; // fun tools live on their own address
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const cat = JSON.parse(R('src/catalog.json', 'utf8'));
+const GROUPS = [['forms', 'Exam and form filling'], ['letters', 'Letters and documents'], ['money', 'Business and payments'], ['study', 'Study and AI'], ['more', 'More tools']];
+for (const t of cat) if (t.group && !GROUPS.some(([id]) => id === t.group)) throw Error('Unknown group ' + t.group);
+const card = (t) => `<article class="tool"><div><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><p class="meta">${esc(t.for)}${android ? '' : t.pro ? `. Free, with a Pro option: ${esc(t.pro)}` : '. Free'}</p></div><a class="btn" href="/tools/${t.slug}/">Open ${esc(t.name)}</a></article>`;
 const vars = { RATE: rate, RATEDATE: BANK_RATE_AS_OF, ANNUAL: rate * 3,
   OWNER: esc(OWNER), BUSINESS: `Srijan Hub is run by ${esc(OWNER)}.`,
   CONTACT: `Email <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
-  TOOLS: cat.filter((t) => !isFun(t.slug)).map((t) => `<article class="tool"><div><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><p class="meta">${esc(t.for)}${android ? '' : t.pro ? `. Free, with a Pro option: ${esc(t.pro)}` : '. Free'}</p></div><a class="btn" href="/tools/${t.slug}/">Open ${esc(t.name)}</a></article>`).join(''),
-  FUNTOOLS: cat.filter((t) => isFun(t.slug)).map((t) => `<article class="tool"><div><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><p class="meta">${esc(t.for)}${android ? '' : t.pro ? `. Free, with a Pro option: ${esc(t.pro)}` : '. Free'}</p></div><a class="btn" href="/tools/${t.slug}/">Open ${esc(t.name)}</a></article>`).join('') };
+  TOOLS: GROUPS.map(([id, title]) => { const list = cat.filter((t) => !isFun(t.slug) && (t.group ?? 'more') === id); return list.length ? `<h2 class="group">${title}</h2>${id === 'forms' ? '<p><a href="/exam-form-kit/">Filling an exam form? Start with the Exam form kit</a></p>' : ''}<div>${list.map(card).join('')}</div>` : ''; }).join(''),
+  FUNTOOLS: cat.filter((t) => isFun(t.slug)).map(card).join('') };
 vars.PROLIST = cat.filter((t) => t.pro).map((t) => `<li>${esc(t.name)}: ${esc(t.pro)}</li>`).join('');
 vars.GUIDES = android ? '' : '<section><h2>Guides</h2><ul><li><a href="/photo-size-kb-guide/">How to resize a photo to 20 to 50 KB</a></li><li><a href="/upi-qr-guide/">How to make a UPI QR with an amount</a></li><li><a href="/quotation-gst-guide/">What to put in a quotation with GST</a></li><li><a href="/late-payment-guide/">Late payment interest for small businesses</a></li></ul></section>';
 const SITE = 'https://srijanhub.vercel.app', urls = [];
@@ -33,7 +36,7 @@ function page(src, dest) {
   W(dest, `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${full}</title><meta name="description" content="${d}">${seo}<meta name="theme-color" content="#a3123a"><link rel="icon" href="/assets/icon.svg">${android ? '' : '<link rel="manifest" href="/manifest.webmanifest">'}${fonts}<link rel="stylesheet" href="/assets/style.css"></head><body><header class="wrap top"><a class="brand" href="${home}">${brand}</a><nav><a href="${home}#tools">${fun ? 'Activities' : 'Tools'}</a>${nav}</nav></header><main class="wrap">${b}</main><footer><div class="wrap">${foot}<p>A product of ${OWNER}. Estimates and draft text, not legal advice. Not a government website.</p></div></footer></body></html>`);
 }
 rmSync(out, { recursive: true, force: true }); cpSync('src/assets', `${out}/assets`, { recursive: true });
-for (const f of readdirSync('src/pages')) { if (android && f !== 'index.html') continue; const n = f.slice(0, -5); page(`src/pages/${f}`, n === 'index' || n === '404' ? `${out}/${n}.html` : `${out}/${n}/index.html`); }
+for (const f of readdirSync('src/pages')) { if (android && f !== 'index.html' && f !== 'exam-form-kit.html') continue; const n = f.slice(0, -5); page(`src/pages/${f}`, n === 'index' || n === '404' ? `${out}/${n}.html` : `${out}/${n}/index.html`); }
 for (const t of cat) { if (android && isFun(t.slug)) continue; cpSync(`src/tools/${t.slug}`, `${out}/tools/${t.slug}`, { recursive: true }); page(`src/tools/${t.slug}/index.html`, `${out}/tools/${t.slug}/index.html`);
   if (android) rmSync(`${out}/tools/${t.slug}/pro.js`, { force: true }); }
 if (android) { rmSync(`${out}/assets/pay.js`); rmSync(`${out}/assets/og.png`); rmSync(`${out}/assets/touch.png`); rmSync(`${out}/assets/pricing.js`); } else W(`${out}/manifest.webmanifest`, JSON.stringify({ name: 'Srijan Hub', short_name: 'Srijan Hub', start_url: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#a3123a', icons: [{ src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }));

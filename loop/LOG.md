@@ -89,3 +89,10 @@ Name note: "Kaamkit" was dropped because KaamKit already exists. Always check na
 
 ## 2026-11-30: cloud publishing gate tested
 A change to payment code was blocked; this log entry went through.
+
+## 2026-12-01: Exam form kit (owner's request)
+Why: the owner asked for every tool used when filling government exam forms. Autocomplete in India completes to photo with name and date, photo signature joint, left thumb impression, handwritten declaration, pdf to jpg 100 kb, merge pdf, cm to pixel and marks percentage. Exam sizes come from coaching sites that disagree, so no exam's rules are built in; people type their own notice's numbers.
+Added: kit page, photo with name and date, photo and signature together, PDF to JPG, merge PDF, marks percentage, cm to pixels; thumb and declaration in Signature; home page groups (set "group" in catalog.json: forms, letters, money, study). pdf-lib 1.17.1 (MIT) is in src/assets/pdflib.js.
+Changed: largest size now uses 1,000 bytes per KB in all file tools, so files pass sites that count either way.
+Tested: unit tests, and real files in the browser at 375 px: sizes and pixels read back from saved files, merge order, bad files, typed HTML, no sideways scroll, all kit links 200.
+Not tested: saving in the Android app; locked PDFs in merge and PDF to JPG.

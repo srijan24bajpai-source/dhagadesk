@@ -27,5 +27,5 @@ test('fitPdf picks the best quality under the limit', async () => {
   assert.ok(r.bytes.length <= 50000 && r.bytes.length > 49000); assert.equal(await fitPdf(make, 500), null); assert.equal((await fitPdf(make, 1e6)).q, 0.9);
 });
 test('checkLimit', () => {
-  assert.equal(checkLimit(200), 204800); for (const b of [0, 19, NaN, 'a', Infinity, 20001, -5]) assert.throws(() => checkLimit(b), RangeError);
+  assert.equal(checkLimit(200), 200000); for (const b of [0, 19, NaN, 'a', Infinity, 20001, -5]) assert.throws(() => checkLimit(b), RangeError);
 });

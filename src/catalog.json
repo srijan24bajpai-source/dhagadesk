@@ -5,77 +5,88 @@
   "line": "Recover late payments: see the interest a client owes you, keep a list of unpaid invoices, and send the right reminder.",
   "for": "Freelancers and small businesses",
   "added": "2026-11-29",
-  "pro": "Formal demand notice and month-by-month interest statement"
+  "pro": "Formal demand notice and month-by-month interest statement",
+  "group": "money"
  },
  {
   "slug": "form-photo",
   "name": "Form photo",
   "line": "Resize a photo or signature to a form's exact pixels and KB. It never leaves your device.",
   "for": "Exam, PAN and job applicants",
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "group": "forms"
  },
  {
   "slug": "upi-qr",
   "name": "UPI QR",
   "line": "Make a payment QR with your name, amount and note, then print it or save it.",
   "for": "Shops, tutors and freelancers",
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "group": "money"
  },
  {
   "slug": "quote-maker",
   "name": "Quotation maker",
   "line": "Make a quotation with GST and save it as a PDF from your phone.",
   "for": "Small businesses and contractors",
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "group": "money"
  },
  {
   "slug": "rent-receipt",
   "name": "Rent receipt",
   "line": "Make monthly rent receipts with the amount in words and save them as one PDF.",
   "for": "Salaried tenants submitting rent proof",
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "group": "letters"
  },
  {
   "slug": "photos-to-pdf",
   "name": "Photos to PDF",
   "line": "Join photos or scans into one PDF and keep it under the KB limit a form allows.",
   "for": "Exam, job and bank form applicants",
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "group": "forms"
  },
  {
   "slug": "photo-prompt",
   "name": "Photo prompt",
   "line": "Make a clear photo editing prompt for AI apps that asks to keep your face the same.",
   "for": "Anyone editing photos with AI",
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "group": "study"
  },
  {
   "slug": "exam-age",
   "name": "Exam age",
   "line": "Find your exact age on an exam's cutoff date and check it against the notice.",
   "for": "Exam and job applicants",
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "group": "forms"
  },
  {
   "slug": "attendance",
   "name": "Attendance",
   "line": "See your attendance percentage and how many classes you can miss or must attend to reach your limit.",
   "for": "Students in colleges and schools",
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "group": "study"
  },
  {
   "slug": "biodata",
   "name": "Marriage biodata",
   "line": "Make a marriage biodata in Hindi or English, with or without a photo, and save it as PDF.",
   "for": "Families and people looking for a match",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "group": "letters"
  },
  {
   "slug": "leave-letter",
   "name": "Leave application",
   "line": "Write a leave application for school, college or office in Hindi or English.",
   "for": "Students, parents and employees",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "group": "letters"
  },
  {
   "slug": "fun-secret-santa",
@@ -89,13 +100,63 @@
   "name": "PDF size",
   "line": "Make a scanned PDF fit the KB limit on an exam, job or bank form.",
   "for": "Exam, job and bank form applicants",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "group": "forms"
  },
  {
   "slug": "signature",
-  "name": "Signature",
-  "line": "Clean a photo of your signature to white and fit a form's exact pixels and KB.",
+  "name": "Signature and thumb impression",
+  "line": "Clean a signature, left thumb impression or handwritten declaration to white and fit a form's exact pixels and KB.",
   "for": "Exam, PAN and job applicants",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "group": "forms"
+ },
+ {
+  "slug": "photo-name-date",
+  "name": "Photo with name and date",
+  "line": "Add your name and the photo date on a white strip and fit the form's pixels and KB.",
+  "for": "Exam, admission and job applicants",
+  "added": "2026-12-01",
+  "group": "forms"
+ },
+ {
+  "slug": "photo-signature",
+  "name": "Photo and signature together",
+  "line": "Join your photo and signature in one picture at the size a form asks for.",
+  "for": "Exam, admission and job applicants",
+  "added": "2026-12-01",
+  "group": "forms"
+ },
+ {
+  "slug": "pdf-to-jpg",
+  "name": "PDF to JPG",
+  "line": "Turn certificate or marksheet PDF pages into JPG under a KB limit.",
+  "for": "Exam, admission and job applicants",
+  "added": "2026-12-01",
+  "group": "forms"
+ },
+ {
+  "slug": "pdf-merge",
+  "name": "Merge PDF",
+  "line": "Join marksheets, certificates and photos into one PDF in your order.",
+  "for": "Exam, admission and job applicants",
+  "added": "2026-12-01",
+  "group": "forms"
+ },
+ {
+  "slug": "marks-percent",
+  "name": "Marks percentage",
+  "line": "Get total marks and percentage to two decimals, or change CGPA with your university's rule.",
+  "for": "Exam, admission and job applicants",
+  "added": "2026-12-01",
+  "group": "forms"
+ },
+ {
+  "slug": "cm-pixel",
+  "name": "cm to pixels",
+  "line": "Change a size in cm, mm or inches to pixels at any DPI.",
+  "for": "Exam, admission and job applicants",
+  "added": "2026-12-01",
+  "group": "forms"
  }
 ]

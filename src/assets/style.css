@@ -26,3 +26,6 @@ main section{margin:56px 0}.tool{border-top:3px solid var(--ink);padding:22px 0;
 @media print{body *{visibility:hidden}.sheet,.sheet *{visibility:visible}.sheet{position:absolute;left:0;top:0;width:100%;border:0}}
 .rcpt{border-bottom:1px solid var(--line);padding:14px 0}@media print{.rcpt{break-inside:avoid}}
 .bline{align-items:end;border-bottom:1px solid var(--line);padding:10px 0}.bline button{grid-column:1/-1;justify-self:start}.bio{border:3px double var(--red);overflow:hidden}.bio h2{text-align:center;color:var(--red)}.bio h3{color:var(--red);margin:16px 0 4px}.bio th{width:38%;font-weight:600}.bio td{overflow-wrap:anywhere}.bphoto{float:right;width:130px;max-height:170px;object-fit:cover;margin:0 0 10px 14px}.btop{text-align:center;margin:0 0 6px}
+
+.group{margin-top:44px}.group:first-child{margin-top:0}.kit{list-style:none;padding:0}.kit>li{border-top:3px solid var(--ink);padding:20px 0}.kit .grid{grid-template-columns:repeat(4,1fr)}@media(max-width:760px){.kit .grid{grid-template-columns:1fr 1fr}}
+.kit .msg{min-height:0}.kit .msg:empty{display:none}.kit .tick{margin:0}
