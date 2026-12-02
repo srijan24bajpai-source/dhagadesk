@@ -189,5 +189,29 @@
   ],
   "end": "Free. It stays on your device.",
   "note": "Add it only if your notice asks for it."
+ },
+ {
+  "name": "exam-kit-hindi",
+  "path": "/exam-form-kit/",
+  "hook": "परीक्षा फ़ॉर्म भर रहे हैं?",
+  "scenes": [
+   {
+    "caption": "नोटिस से साइज़ एक बार लिखिए",
+    "js": "scrollTo(0,0);",
+    "check": "document.querySelectorAll('#kit a').length===4"
+   },
+   {
+    "caption": "हर फ़ाइल बनाइए, टिक लगाइए",
+    "js": "document.querySelectorAll('#kit input[type=checkbox]')[0].click();document.querySelectorAll('#kit input[type=checkbox]')[1].click();document.querySelectorAll('#kit li')[1].scrollIntoView();",
+    "check": "document.querySelectorAll('#kit input:checked').length===2"
+   },
+   {
+    "caption": "PDF, JPG, उम्र और अंक भी",
+    "js": "document.querySelectorAll('main section')[2].scrollIntoView();",
+    "check": "!!document.querySelector('a[href=\"/tools/pdf-merge/\"]')"
+   }
+  ],
+  "end": "मुफ़्त। फ़ाइल आपके फ़ोन में ही रहती है।",
+  "note": "किसी परीक्षा संस्था से जुड़ा नहीं। अपना नोटिस ज़रूर देखें।"
  }
 ]
