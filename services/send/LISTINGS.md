@@ -29,3 +29,9 @@ ASR Services Private Limited. asrservices7@gmail.com
 
 ## Reply to an enquiry
 Thanks for asking. Please send your business name, services and prices, timings, address, WhatsApp number and 3 to 6 photos. We'll share your page within a day. If you like it, the price is ₹5,500.
+
+## IndiaMART needs 3 services
+1. One Page Website Design Service. ₹5,500 per website. (Text above.)
+2. Business Website with Domain Setup. ₹7,500 per website, domain price extra. Same page, connected to the customer's own domain name, which they buy in their own name.
+3. Custom Business Tool Development. From ₹10,000 per project. A small web tool for an office or coaching class, such as a fee tracker, quotation sheet or report that fills itself. Scope and price agreed in writing first, half in advance.
+Category: Website Designing Services / Software Development. Business type: Service Provider.
