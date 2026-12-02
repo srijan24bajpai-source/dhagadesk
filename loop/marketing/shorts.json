@@ -213,5 +213,46 @@
   ],
   "end": "मुफ़्त। फ़ाइल आपके फ़ोन में ही रहती है।",
   "note": "किसी परीक्षा संस्था से जुड़ा नहीं। अपना नोटिस ज़रूर देखें।"
+ },
+ {
+  "name": "resume-short",
+  "path": "/tools/resume/",
+  "hook": "Fresher? Need a resume today?",
+  "scenes": [
+   {
+    "caption": "Fill in your details",
+    "js": "const E=new Event('input',{bubbles:true});$('name').value='Asha (example)';$('role').value='Accounts assistant';$('email').value='asha@example.com';$('skills').value='Tally, Excel, GST filing, English, Hindi';$('summary').value='Commerce graduate who likes numbers and clean records.';$('name').dispatchEvent(E);const t=document.querySelectorAll('#jobs input,#jobs textarea');t[0].value='Accounts intern';t[1].value='Example Traders';t[3].value='Filed 40 GST returns\\nKept daily sales records';t[3].dispatchEvent(E);scrollTo(0,0);"
+   },
+   {
+    "caption": "Tips on what is missing",
+    "js": "$('tips').scrollIntoView({block:'center'});",
+    "check": "document.querySelectorAll('#tips li').length>0"
+   },
+   {
+    "caption": "Clean one page, save as PDF",
+    "js": "$('sheet').scrollIntoView({block:'start'});",
+    "check": "$('sheet').innerText.includes('Asha')&&!$('pr').disabled"
+   }
+  ],
+  "end": "Free. No watermark. Nothing uploaded.",
+  "note": "Use true facts only."
+ },
+ {
+  "name": "study-planner-short",
+  "path": "/tools/study-planner/",
+  "hook": "Board exams coming?",
+  "scenes": [
+   {
+    "caption": "Type subjects and exam dates",
+    "js": "$('subjects').value='Maths, 20/02/2027, hard\\nScience, 25/02/2027\\nEnglish, 02/03/2027, easy';$('start').value='2027-02-01';$('f').dispatchEvent(new Event('input',{bubbles:true}));scrollTo(0,0);"
+   },
+   {
+    "caption": "Get a day by day timetable",
+    "js": "$('sheet').scrollIntoView({block:'start'});",
+    "check": "$('m').innerText.includes('days planned')"
+   }
+  ],
+  "end": "Free. Print it or save as PDF.",
+  "note": "Check dates against your own date sheet."
  }
 ]

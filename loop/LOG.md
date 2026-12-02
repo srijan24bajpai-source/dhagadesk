@@ -115,3 +115,6 @@ Also: a live Razorpay payment link for 5,500 (one customer) was made for the one
 
 ## 2026-12-02: IndiaMART free listing
 IndiaMART catalog https://www.indiamart.com/asr-services-lucknow/ lists three services: one-page website 5,500, with domain setup 7,500, custom tool from 10,000. Old speaker and headphone products set Inactive (not deleted). Profile name and company changes are not saved yet: IndiaMART needs a pincode and building number. Email change not done. No paid plan.
+
+## 2026-12-02: released Resume maker and Study planner (cloud builds)
+Reviewed and tested at 375 px: typed HTML shows as text, bad email and impossible dates refused. Live, IndexNow 33 pages. Shorts made.
