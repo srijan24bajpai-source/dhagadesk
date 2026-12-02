@@ -166,5 +166,13 @@
   "for": "Freshers and job seekers",
   "added": "2026-12-01",
   "group": "letters"
+ },
+ {
+  "slug": "study-planner",
+  "name": "Study planner",
+  "line": "Type your subjects and exam dates to get a day by day study timetable you can print or save as PDF.",
+  "for": "Students before board and college exams",
+  "added": "2026-12-02",
+  "group": "study"
  }
 ]
