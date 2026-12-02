@@ -174,5 +174,13 @@
   "for": "Students before board and college exams",
   "added": "2026-12-02",
   "group": "study"
+ },
+ {
+  "slug": "salary-slip",
+  "name": "Salary slip maker",
+  "line": "Type earnings and deductions to get a clean salary slip with net pay in words, for one month or a year, saved as PDF.",
+  "for": "Small employers and shops",
+  "added": "2026-12-02",
+  "group": "letters"
  }
 ]

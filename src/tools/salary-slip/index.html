@@ -1,0 +1,11 @@
+<!--title:Salary slip maker, free and on your device--><!--desc:Make salary slips for employees with earnings, deductions, net pay in words and save as PDF. Free, no sign-up, made on your device.-->
+<h1>Salary slip maker</h1><p class="prose">For small employers and shops. Type your own amounts, get a clean salary slip for each month, and print or save them as one PDF.</p>
+<section class="two"><form id="f"><div class="grid"><label>Company name<input id="company" maxlength="80"></label><label>Employee name<input id="employee" maxlength="80"></label><label>Designation<small>Optional</small><input id="designation" maxlength="80"></label><label>Employee ID<small>Optional</small><input id="empId" maxlength="80"></label><label>Employee PAN<small>Optional</small><input id="pan" maxlength="80" autocapitalize="characters" spellcheck="false"></label><label>Bank or payment mode<small>Optional</small><input id="bank" maxlength="80"></label></div>
+<label>Company address<small>Optional</small><textarea id="address" rows="2" maxlength="200"></textarea></label>
+<label>Earnings<small>One per line, like: Basic, 20000</small><textarea id="earnings" rows="4">Basic, 
+HRA, </textarea></label>
+<label>Deductions<small>Optional. One per line, like: Advance, 1000. You decide every amount.</small><textarea id="deductions" rows="3"></textarea></label>
+<div class="grid"><label>First month<input id="start" type="month"></label><label>Months<input id="count" type="number" min="1" max="12" value="1"></label><label>Working days<small>Optional</small><input id="days" inputmode="numeric" maxlength="2"></label><label>Days paid<small>Optional</small><input id="paidDays" inputmode="decimal" maxlength="4"></label></div></form>
+<div class="panel"><div class="sheet paper" id="sheet"></div><p class="msg bad" id="m" role="status"></p><button type="button" id="pr" disabled>Print or save as PDF</button></div></section>
+<section class="prose"><h2>Good to know</h2><p>This tool only adds up the amounts you type. It does not work out PF, ESI, professional tax or income tax, and it states no rate or rule: check these with your accountant or the government notice for your state. A slip should match what you actually paid. Your details stay on this device and are not saved.</p></section>
+<script type="module" src="/tools/salary-slip/app.js"></script>
