@@ -121,3 +121,6 @@ Reviewed and tested at 375 px: typed HTML shows as text, bad email and impossibl
 
 ## 2026-12-02: Razorpay.me switched on
 https://razorpay.me/@asrservicesprivatelimited takes any amount from any number of buyers; no phone shown. Amount in the URL is refused, so posts tell buyers the price. Offers: biodata 149, resume 199, made by hand from emailed details. The 149 Payment Page draft was not published (needs a public phone).
+
+## 2026-12-02: payment guardrails
+services/check-payments.mjs checks a Razorpay CSV against services/prices.json: wrong amount, not captured, refunded, note mismatch. Pro and the fixed link already reject other amounts (accept_partial false checked). Rules in services/PAYMENTS.md.
