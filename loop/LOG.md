@@ -112,3 +112,6 @@ Not tested: saving in the Android app; locked PDFs in merge and PDF to JPG.
 ## 2026-12-01: Play internal test
 Build 1 (0.1.0) went to internal testing under the personal account SupremeCreator24, by owner choice. The app is Free. No payment code inside. Not tested: photo picking, saving and printing on a phone. Upload key is the owner's, in ~/keystores/srijanhub. Next upload needs versionCode 2.
 Also: a live Razorpay payment link for 5,500 (one customer) was made for the one-page website offer; nothing posted.
+
+## 2026-12-02: IndiaMART free listing
+IndiaMART catalog https://www.indiamart.com/asr-services-lucknow/ lists three services: one-page website 5,500, with domain setup 7,500, custom tool from 10,000. Old speaker and headphone products set Inactive (not deleted). Profile name and company changes are not saved yet: IndiaMART needs a pincode and building number. Email change not done. No paid plan.
