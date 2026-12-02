@@ -118,3 +118,6 @@ IndiaMART catalog https://www.indiamart.com/asr-services-lucknow/ lists three se
 
 ## 2026-12-02: released Resume maker and Study planner (cloud builds)
 Reviewed and tested at 375 px: typed HTML shows as text, bad email and impossible dates refused. Live, IndexNow 33 pages. Shorts made.
+
+## 2026-12-02: Razorpay.me switched on
+https://razorpay.me/@asrservicesprivatelimited takes any amount from any number of buyers; no phone shown. Amount in the URL is refused, so posts tell buyers the price. Offers: biodata 149, resume 199, made by hand from emailed details. The 149 Payment Page draft was not published (needs a public phone).
