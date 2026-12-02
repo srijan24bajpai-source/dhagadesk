@@ -124,3 +124,7 @@ https://razorpay.me/@asrservicesprivatelimited takes any amount from any number 
 
 ## 2026-12-02: payment guardrails
 services/check-payments.mjs checks a Razorpay CSV against services/prices.json: wrong amount, not captured, refunded, note mismatch. Pro and the fixed link already reject other amounts (accept_partial false checked). Rules in services/PAYMENTS.md.
+
+## 2026-12-02: backlog for the cloud builder (owner wants paid traction)
+Backlog with evidence (Google autocomplete, India, 2 Dec 2026): salary slip maker for small employers ("salary slip format in excel/word/pdf/online"), offer letter, experience letter and relieving letter ("experience letter format in word/hindi", "offer letter format with salary structure"). Build salary slip first, then one HR letter tool covering all three letters in English and Hindi. No tax or PF rule unless 3 dated sources agree; let the employer type every amount. Paid offers now sold by hand through https://razorpay.me/@asrservicesprivatelimited: biodata 149, resume 199, website 5500 (see services/prices.json); new tools may mention these in their Good to know section only where relevant.
+Schedules checked 2 Dec: cloud builder runs twice a day and merged Resume maker and Study planner; Mac publisher runs twice a day; new daily traction report at 8:45 AM sends a post kit to the owner.
