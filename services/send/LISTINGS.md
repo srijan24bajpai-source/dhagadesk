@@ -21,9 +21,9 @@ Send: business name, what you do, services and prices, timings, address, WhatsAp
 ASR Services Private Limited. asrservices7@gmail.com
 
 ## Where to list (free to start)
-1. Google Business Profile for ASR Services (if the company has an address you can show). Customers search "website designer near me".
-2. JustDial free listing, category: Website Designers.
-3. IndiaMART seller listing, product: "One Page Website Design Service", price ₹5,500. Buyers post requirements there.
+1. Google Business Profile for ASR Services (free) (if the company has an address you can show). Customers search "website designer near me".
+2. JustDial free listing (skip its paid plans for now), category: Website Designers.
+3. IndiaMART free seller listing (skip its paid plans for now), product: "One Page Website Design Service", price ₹5,500. Buyers post requirements there.
 4. Freelancer.in and Truelancer: answer posted jobs that ask for a small business website; paste the description and add a sample.
 5. LinkedIn post from your own profile (POSTS.md has the text).
 
