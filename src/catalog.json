@@ -182,5 +182,13 @@
   "for": "Small employers and shops",
   "added": "2026-12-02",
   "group": "letters"
+ },
+ {
+  "slug": "hr-letters",
+  "name": "HR letters",
+  "line": "Make an offer, experience or relieving letter in English or Hindi and save it as PDF.",
+  "for": "Small employers and shops",
+  "added": "2026-12-03",
+  "group": "letters"
  }
 ]
