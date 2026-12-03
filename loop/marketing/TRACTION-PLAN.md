@@ -1,4 +1,6 @@
-# 7-day traction plan (from 2 Dec 2026)
+# 7-day traction plan (from 2 Dec 2026, updated 3 Dec)
+
+Channel order (owner, 3 Dec 2026): Instagram, YouTube, IndiaMART, LinkedIn, X, Threads, Quora, Pinterest, ShareChat and Moj first. WhatsApp and Facebook come last: do not plan or send WhatsApp or Facebook posts until the owner says so.
 
 What people need right now, and what we offer for it:
 | Season now | Need | Ours | Money |
@@ -11,21 +13,24 @@ What people need right now, and what we offer for it:
 
 Targets for 7 days: 10 paid orders (about ₹2,000), 1 website (₹5,500), 500 tool visits.
 
-## Daily (30 to 45 minutes, from your phone)
-1. Morning: one Story (WhatsApp, Instagram, Facebook) from post-kit, rotating: biodata, exam kit, resume, website.
-2. Post in 3 WhatsApp or Facebook groups where links are allowed (wedding, jobs, students, local business). Different groups each day.
-3. Call or message 5 people you know who run a shop, clinic or coaching class (website offer).
-4. One Reel or Short from loop/marketing/videos.
-5. Evening: check asrservices7@gmail.com and Razorpay; run the payment check; reply to everyone within the hour.
+## Daily (30 to 45 minutes)
+1. Morning: one Instagram Story and one Instagram feed post from post-kit, rotating: biodata, exam kit, resume, salary slip and HR letters, website.
+2. One YouTube Short (and the same video as an Instagram Reel) from loop/marketing/videos.
+3. One text post on LinkedIn, X or Threads (rotate), with the tool link.
+4. Two Quora answers on questions people really ask (exam photo size, salary slip format, experience letter format), with the tool link at the end.
+5. Pinterest: pin the feed image with the link (pins keep bringing visits for months). ShareChat or Moj: the Hindi video.
+6. Call 5 people you know who run a shop, clinic or coaching class (website offer).
+7. Evening: check IndiaMART enquiries, asrservices7@gmail.com and Razorpay; run the payment check; reply within the hour.
 
 ## Day by day
-- Day 1: biodata Story + 3 family and wedding groups. Exam kit Short.
-- Day 2: resume Story + college and job groups. Website calls x5.
-- Day 3: exam kit Story + exam and student groups. 2 Quora answers (exam photo size questions).
-- Day 4: website Story + LinkedIn post. Website calls x5.
-- Day 5: study planner Story + parent groups. Resume Short.
-- Day 6: biodata again (best season item). Ask 3 happy users to forward it.
-- Day 7: count: orders, money, which post brought replies. Keep what worked, drop the rest.
+- Day 1: biodata Story + Reel. Exam kit Short. 2 Quora answers.
+- Day 2: resume Story + Reel. LinkedIn post for freshers. Website calls x5.
+- Day 3: exam kit Story. Pinterest pins for all feed images. ShareChat Hindi video.
+- Day 4: salary slip and HR letters on LinkedIn and Instagram (small business owners). Website calls x5.
+- Day 5: study planner Story + Short. X and Threads posts.
+- Day 6: biodata again (best season item). 2 Quora answers.
+- Day 7: count orders, money, views and which post brought replies. Keep what worked, drop the rest.
+- Later, when the owner says so: WhatsApp Status and groups, then Facebook.
 
 ## Ask every buyer
 "Who else do you know who needs this?" One referral per buyer doubles reach for free.
