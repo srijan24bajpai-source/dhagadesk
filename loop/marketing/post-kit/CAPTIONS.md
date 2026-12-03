@@ -31,3 +31,14 @@ srijanhub.vercel.app/tools/resume
 Board exams coming? Type subjects and exam dates, get a day by day timetable. Free.
 srijanhub.vercel.app/tools/study-planner
 #boardexams #class10 #class12 #studytimetable
+
+## salary-slip-free
+Run a shop, clinic or small office? Make salary slips for up to 12 months in two minutes, with net pay in words. Free, nothing uploaded.
+srijanhub.vercel.app/tools/salary-slip
+छोटे व्यापार के लिए सैलरी स्लिप, दो मिनट में, मुफ़्त।
+#smallbusinessindia #salaryslip #msme
+
+## hr-letters-free
+Offer letter, experience letter or relieving letter, in English or Hindi. Fill once, print or copy. Free.
+srijanhub.vercel.app/tools/hr-letters
+#hr #smallbusinessindia #experienceletter
