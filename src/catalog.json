@@ -190,5 +190,13 @@
   "for": "Small employers and shops",
   "added": "2026-12-03",
   "group": "letters"
+ },
+ {
+  "slug": "invoice-maker",
+  "name": "Invoice maker",
+  "line": "Make a GST tax invoice or bill of supply with the amount in words and save it as a PDF.",
+  "for": "Shops, freelancers and small businesses",
+  "added": "2026-12-03",
+  "group": "money"
  }
 ]
