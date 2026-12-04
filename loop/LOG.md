@@ -1,5 +1,9 @@
 # Daily log (newest first)
 
+## 2026-12-04: released Subscription tracker (#12) and its calendar fix (#13), with the held Invoice maker (#11)
+Reviewed by hand as data: #13 changes 3 files (calendar file writes one event per charge date for days 29 to 31); no secrets, network calls or unsafe HTML. Guard allowed 3 files; npm test 91 pass; build ok. Browser (dev server) at 1280 px and 375 px: subscription totals and next dates correct, month-end events 31 Dec, 31 Jan, 28 Feb, 31 Mar, 30 Apr in the generated calendar text, day 5 keeps the repeat rule, typed HTML shown as text, negative amount and empty date show a message and disable the calendar button, no sideways scroll, no console errors. Invoice maker smoke check: CGST/SGST total and words correct, typed HTML as text, negative GST refused. Not tested: the calendar file in a real calendar app, print or PDF output.
+Known limit: for charge days 29 to 31 the calendar file holds 36 months of dates only (3 events for a yearly plan); the page does not say so.
+
 ## 2026-12-04 (cloud run, 2): Subscription tracker calendar fix
 Why: no new tool had evidence, so improved an existing tool (not DueDesk) by fixing the bug found in the 4 Dec release review: the calendar file used a repeating rule, and calendars skip dates that do not exist (RFC 5545), so charges on the 29th to 31st got no reminder in short months while the page moved them to month end. Now charge days 29 to 31 (and 29 Feb yearly) are written as one event per charge date for 36 months, matching the page; other days keep the repeating rule.
 Research (4 Dec 2026): searches for new rules and deadlines gave only company compliance (SIM-binding by 31 Dec 2026: Inc42, EconoTimes, Devdiscourse), a free Aadhaar email update to 31 Dec 2026 (one source), and Dec 1 rule roundups; none is a tool a person can build on with 3 agreeing sources. No tool built from them. No new AI item found.
