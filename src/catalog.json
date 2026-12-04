@@ -198,5 +198,13 @@
   "for": "Shops, freelancers and small businesses",
   "added": "2026-12-03",
   "group": "money"
+ },
+ {
+  "slug": "sub-tracker",
+  "name": "Subscription tracker",
+  "line": "List your subscriptions to see the monthly and yearly cost, the next renewal, and save calendar reminders.",
+  "for": "Anyone with AI, OTT or app subscriptions",
+  "added": "2026-12-04",
+  "group": "money"
  }
 ]
