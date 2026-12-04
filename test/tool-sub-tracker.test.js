@@ -28,6 +28,13 @@ test('calendar file escapes typed text', () => {
   assert.equal(lines.filter((l) => l === 'BEGIN:VEVENT').length, 1); assert.equal(lines.filter((l) => l === 'END:VEVENT').length, 1);
   assert.ok(f.includes('SUMMARY:A\\,B\\;C END:VEVENT renews: ₹100')); assert.ok(f.includes('DTSTART;VALUE=DATE:20261210')); assert.ok(f.includes('RRULE:FREQ=YEARLY'));
 });
+test('calendar keeps day 29 to 31 charges in short months', () => {
+  const r = subscriptions({ today: '2027-01-15', items: [it('M', '100', 'monthly', '2026-10-31'), it('Y', '100', 'yearly', '2024-02-29'), it('Q', '100', 'quarterly', '2026-11-30')] });
+  const f = ics(r.rows, '2027-01-15'), starts = (n) => f.split('BEGIN:VEVENT').filter((e) => e.includes('SUMMARY:' + n)).map((e) => /DTSTART;VALUE=DATE:(\d+)/.exec(e)[1]);
+  assert.ok(!f.includes('RRULE')); assert.deepEqual(starts('M').slice(0, 3), ['20270131', '20270228', '20270331']);
+  assert.deepEqual(starts('Y').slice(0, 2), ['20270228', '20280229']); assert.deepEqual(starts('Q').slice(0, 2), ['20270228', '20270530']);
+  const ok = subscriptions({ today: T, items: [it('D', '10', 'monthly', '2026-12-28')] }); assert.ok(ics(ok.rows, T).includes('RRULE:FREQ=MONTHLY'));
+});
 test('page uses no network or unsafe html', () => {
   const s = ['app.js', 'subs.js', 'index.html'].map((f) => readFileSync(new URL('../src/tools/sub-tracker/' + f, import.meta.url), 'utf8')).join('\n');
   assert.ok(!/innerHTML|fetch\(|XMLHttpRequest|https?:\/\/(?!www\.w3)/.test(s.replace('//-//', '')));
