@@ -214,5 +214,13 @@
   "for": "Families planning a wedding",
   "added": "2026-12-05",
   "group": "money"
+ },
+ {
+  "slug": "split-bills",
+  "name": "Split bills",
+  "line": "Add who paid what on a trip, dinner or shared flat, and see who owes whom with the fewest payments.",
+  "for": "Friends, flatmates and families sharing costs",
+  "added": "2026-12-05",
+  "group": "money"
  }
 ]
