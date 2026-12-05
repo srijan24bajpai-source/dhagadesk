@@ -29,3 +29,17 @@ test('typed text stays text, no network or innerHTML', () => {
   const r = base([it('<img src=x onerror=alert(1)>', 'fixed', '10')]); assert.equal(r.rows[0].name, '<img src=x onerror=alert(1)>');
   for (const f of ['budget.js', 'app.js']) { const s = readFileSync(new URL(`../src/tools/wedding-budget/${f}`, import.meta.url), 'utf8'); assert.doesNotMatch(s, /innerHTML|fetch\(|XMLHttpRequest|https?:\/\//); }
 });
+test('per guest item needs a guest count', () => {
+  for (const guests of ['', '0']) assert.throws(() => base([it('Venue', 'fixed', '200000'), it('Food', 'perhead', '800', '50000')], { guests }), /Guests: .*Item 2/);
+  assert.equal(base([it('Venue', 'fixed', '200000')], { guests: '' }).cost, 20000000);
+});
+test('paid cannot be more than the item cost', () => {
+  assert.throws(() => base([it('A', 'fixed', '100', '500'), it('B', 'fixed', '1000')]), /Item 1: paid ₹500 is more than its cost ₹100/);
+  assert.equal(base([it('A', 'fixed', '100', '100')]).due, 0);
+});
+test('blank rows are skipped and errors name the row on screen', () => {
+  assert.equal(base([it('', 'fixed', ''), it('A', 'fixed', '10')]).rows.length, 1);
+  assert.throws(() => base([it('', 'fixed', ''), it('A', 'fixed', 'x')]), /Item 2 amount/);
+  assert.throws(() => base([it('A', 'fixed', '10'), it('', 'fixed', '', '5')]), /Item 2: enter a name/);
+  assert.throws(() => base([it('', 'fixed', '')]), /at least one item/);
+});

@@ -27,4 +27,4 @@ The Android build has no checkout and no link to one. Selling digital features t
 5. Apply for production. Raise `versionCode` for each update.
 
 ## Keep current
-`src/tools/duedesk/calc.js` holds the RBI bank rate. The next RBI decision is 4 December 2026.
+`src/tools/duedesk/calc.js` holds the RBI bank rate. It was last set to 6.25% (RBI, 4 December 2026); check it after each RBI policy decision.

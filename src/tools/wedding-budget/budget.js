@@ -14,22 +14,27 @@ const count = (v, label, max) => {
   return +s;
 };
 // items: { name, kind: 'fixed' | 'perhead', amount, paid }. Per-head items cost amount x guests.
+// Fully blank rows are skipped, so item numbers in messages match the rows on screen.
 // side: share of the cost paid by the first family, 0 to 100 (whole number).
 export function weddingBudget({ budget, guests, items, side }) {
-  const total = toPaise(budget, 'Total budget'), g = count(guests, 'Guests', 100000);
+  const total = toPaise(budget, 'Total budget'), g = String(guests ?? '').trim() === '' ? 0 : count(guests, 'Guests', 100000);
   if (total <= 0) throw new RangeError('Total budget must be above 0');
   if (!Array.isArray(items) || items.length === 0) throw new RangeError('Add at least one item');
   if (items.length > 100) throw new RangeError('Up to 100 items');
   const share = side === '' || side == null ? null : count(side, 'First family share (%)', 100);
   let cost = 0, paid = 0;
-  const rows = items.map((it, i) => {
+  const typed = items.map((it, i) => [it, i]).filter(([it]) => [it.name, it.amount, it.paid].some((v) => String(v ?? '').trim() !== ''));
+  if (!typed.length) throw new RangeError('Add at least one item');
+  const rows = typed.map(([it, i]) => {
     const name = String(it.name ?? '').trim();
     if (!name) throw new RangeError(`Item ${i + 1}: enter a name`);
     if (name.length > 60) throw new RangeError(`Item ${i + 1}: name is too long`);
     if (it.kind !== 'fixed' && it.kind !== 'perhead') throw new RangeError(`Item ${i + 1}: choose fixed or per guest`);
+    if (it.kind === 'perhead' && !g) throw new RangeError(`Guests: enter the number of guests, because Item ${i + 1} is counted per guest`);
     const unit = toPaise(it.amount, `Item ${i + 1} amount`), est = it.kind === 'perhead' ? unit * g : unit;
     const p = String(it.paid ?? '').trim() === '' ? 0 : toPaise(it.paid, `Item ${i + 1} paid`);
     if (est > 1e12) throw new RangeError(`Item ${i + 1}: amount is too large`);
+    if (p > est) throw new RangeError(`Item ${i + 1}: paid ${money(p)} is more than its cost ${money(est)}`);
     cost += est; paid += p;
     return { name, kind: it.kind, unit, cost: est, paid: p, due: est - p };
   });

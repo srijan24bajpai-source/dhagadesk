@@ -20,10 +20,9 @@ function draw() {
   try { localStorage.setItem(K, JSON.stringify({ top, items })); } catch {}
   for (const k of ['total', 'status', 'split']) $(k).textContent = '';
   $('rows').replaceChildren(); $('copy').disabled = true; last = null;
-  const filled = items.filter((i) => i.name.trim() || i.amount);
-  if (!top.budget || !filled.length) { $('m').textContent = 'Enter your budget, guests and at least one item.'; $('m').className = 'msg'; return; }
+  if (!top.budget || !items.some((i) => i.name.trim() || i.amount || i.paid)) { $('m').textContent = 'Enter your budget, guests and at least one item.'; $('m').className = 'msg'; return; }
   try {
-    const r = weddingBudget({ budget: top.budget, guests: top.guests || '0', items: filled, side: top.side }); last = r;
+    const r = weddingBudget({ budget: top.budget, guests: top.guests, items, side: top.side }); last = r;
     $('total').textContent = `${money(r.cost)} of ${money(r.budget)}`;
     $('status').textContent = `${r.over ? `Over budget by ${money(-r.left)}` : `${money(r.left)} left in the budget`}. Paid ${money(r.paid)}, still to pay ${money(r.due)}.${r.guests ? ` About ${money(r.perGuest)} per guest.` : ''}`;
     if (r.side) $('split').textContent = `First family (${r.side.share}%): ${money(r.side.first)}. Second family (${100 - r.side.share}%): ${money(r.side.second)}.`;

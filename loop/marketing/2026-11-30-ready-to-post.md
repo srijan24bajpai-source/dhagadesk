@@ -6,6 +6,8 @@ I made a free tool for freelancers and small businesses in India whose clients p
 
 You enter the invoice. It works out when payment was legally due under the MSMED Act and the interest so far, and writes the reminder to send on WhatsApp.
 
+(Before posting: the Bank Rate changed on 4 December 2026, so recompute this example.)
+
 Example: ₹50,000 due on 1 July, still unpaid on 29 November: about ₹3,638 interest at today's bank rate.
 
 It applies to Udyam-registered micro and small enterprises, and it's an estimate, not legal advice. I'd like to hear what's missing: https://dhagadesk.vercel.app/tools/duedesk/

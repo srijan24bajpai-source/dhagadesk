@@ -1,7 +1,7 @@
 // Late-payment maths for MSMED Act dues. Dates are YYYY-MM-DD strings, handled in UTC.
 const DAY = 86400000;
-export const DEFAULT_BANK_RATE = 5.75;
-export const BANK_RATE_AS_OF = '7 October 2026';
+export const DEFAULT_BANK_RATE = 6.25;
+export const BANK_RATE_AS_OF = '4 December 2026';
 
 export function parseDate(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');

@@ -13,7 +13,7 @@ function draw() {
     const a = el('div', { className: 'row' });
     if (w) { a.append(b('Friendly reminder', () => show('friendly', i))); if (w.daysLate) a.append(b('Firm reminder', () => show('firm', i)), ...(box ? [b('Formal notice', () => formal(i))] : [])); }
     a.append(b('Delete', () => { if (confirm(`Delete invoice ${i.invoice}?`)) { items = items.filter((x) => x !== i); keep(); draw(); $('out').hidden = true; if (box) box.hidden = true; } }));
-    return el('div', { className: 'inv' }, el('h3', { textContent: `${i.client}, ${i.invoice}` }), el('p', { textContent: !w ? 'These saved details are not valid. Delete this invoice and add it again.' : w.daysLate ? `${inr(w.amount)} due ${w.due}, ${w.daysLate} days late. Interest ${inr(w.interest)}` : `${inr(w.amount)} due ${w.due}` }), a);
+    return el('div', { className: 'inv' }, el('h3', { textContent: `${i.client}, ${i.invoice}` }), el('p', { textContent: !w ? 'These saved details are not valid. Delete this invoice and add it again.' : w.daysLate ? `${inr(w.amount)} due ${w.due}, ${w.daysLate} days late. Interest ${inr(w.interest)} at bank rate ${Number(w.bankRate)}%` : `${inr(w.amount)} due ${w.due}` }), a);
   }));
   $('tot').textContent = items.length ? inr(rows.reduce((s, w) => s + (w ? w.interest : 0), 0)) : '';
   $('cap').textContent = items.length ? 'interest so far, on top of what you are owed' : 'Nothing here yet. Add your first invoice to see the interest.';
