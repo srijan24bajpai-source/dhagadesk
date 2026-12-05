@@ -42,3 +42,10 @@ srijanhub.vercel.app/tools/salary-slip
 Offer letter, experience letter or relieving letter, in English or Hindi. Fill once, print or copy. Free.
 srijanhub.vercel.app/tools/hr-letters
 #hr #smallbusinessindia #experienceletter
+
+## wedding-budget-free
+Wedding coming up? Put every cost in one place: per-guest food, fixed costs, what's paid and what's left, and the split between two families. Free, saved only on your phone.
+srijanhub.vercel.app/tools/wedding-budget
+शादी का पूरा बजट एक जगह: खाना प्रति मेहमान, बाकी खर्च, कितना दिया, कितना बाकी। मुफ़्त।
+Need a biodata too? We make one for ₹149: razorpay.me/@asrservicesprivatelimited (note "Biodata" + your email).
+#weddingbudget #shaadi #weddingseason #indianwedding
