@@ -8,9 +8,10 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt
 const shot = (url, file, w, h, scale = 1) => execFileSync(C, ['--headless=new', '--hide-scrollbars', `--user-data-dir=${d}/c`, '--virtual-time-budget=7000', `--force-device-scale-factor=${scale}`, `--window-size=${w},${h}`, `--screenshot=${file}`, url], { stdio: 'ignore' });
 // Soft original pad: A minor chord with slow swell, gentle echo, fade in and out. No samples, so no copyright.
 function music(file, secs = 10) {
-  const n = (f, v) => `${v}*sin(2*PI*${f}*t)*(0.6+0.4*sin(2*PI*0.25*t))`;
-  const expr = [n(220, 0.12), n(261.63, 0.09), n(329.63, 0.08), n(440, 0.04), n(659.25, 0.02)].join('+');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `aevalsrc=${expr}:s=44100:d=${secs}`, '-af', `lowpass=f=1800,aecho=0.8:0.7:120|240:0.25|0.15,afade=t=in:d=1.5,afade=t=out:st=${secs - 2}:d=2,volume=4.5,alimiter=limit=0.8`, '-ac', '2', '-c:a', 'aac', '-b:a', '128k', file]);
+  // Very soft: a quiet low pad (C major 7 shape) with a slow breathing swell, plus a faint high shimmer.
+  const n = (f, v, r) => `${v}*sin(2*PI*${f}*t)*(0.7+0.3*sin(2*PI*${r}*t))`;
+  const expr = [n(130.81, 0.10, 0.12), n(196.00, 0.07, 0.10), n(246.94, 0.05, 0.14), n(329.63, 0.03, 0.09), n(523.25, 0.012, 0.2)].join('+');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `aevalsrc=${expr}:s=44100:d=${secs}`, '-af', `lowpass=f=900,aecho=0.6:0.5:180|360:0.2|0.12,afade=t=in:d=2.5,afade=t=out:st=${secs - 3}:d=3,volume=1.6,alimiter=limit=0.5`, '-ac', '2', '-c:a', 'aac', '-b:a', '128k', file]);
 }
 const cat = JSON.parse(readFileSync('src/catalog.json', 'utf8')).filter((t) => !t.slug.startsWith('fun-'));
 const want = process.argv.slice(2); const css = (bg) => `<meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Mukta:wght@500;700&display=swap"><style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:${bg};color:#fff;font:600 52px/1.35 Mukta,sans-serif;padding:150px 96px;position:relative;overflow:hidden}body:before{content:"";position:absolute;inset:40px;border:5px dashed #f5b921}h1{font:700 112px/1.06 "Baloo 2",Mukta;margin-bottom:40px}.ph{position:absolute;left:150px;top:600px;width:780px;height:1180px;overflow:hidden;border-radius:40px;border:16px solid rgba(0,0,0,.35);background:#fff}.ph img{width:100%}.y{color:#f5b921}</style>`;
