@@ -181,3 +181,6 @@ Deploy held (same run): while this run was testing, another session pulled Subsc
 
 ## 2026-12-05: released Wedding budget, its fixes, and the DueDesk bank rate 6.25%
 RBI raised the Bank Rate from 5.75% to 6.25% on 4 Dec 2026 (press release prid=64116 and notification Id=13777 on rbi.org.in, both checked). DueDesk default 6.25% from 4 December 2026; one rate for the whole period, with a note that days before 4 Dec may be overstated. Wedding budget: per-guest item without guests asks for guests, overpaid item refused, blank rows skipped. 103 tests pass; browser checks at 375 px; typed HTML shown as text. Released from the main session because the change touches DueDesk, which the scheduled publisher may not release.
+
+## 2026-12-05: freemium live (owner decision)
+Each tool: 3 free uses per device (a reopen within 30 minutes is the same use), then an unlock screen: pay 49 at razorpay.me/@asrservicesprivatelimited with note "Unlock" and email, email the payment ID, get a signed unlock link (services/unlock.mjs; private key in ~/keystores/srijanhub/unlock-key.pem, never committed). Biodata, Srijan Fun and the Android app stay free. Owner chose to stay on Vercel Hobby knowing its terms limit commercial use. 106 tests; browser checks of the wall, last-use note, bad and good links, biodata exempt, 375 px.

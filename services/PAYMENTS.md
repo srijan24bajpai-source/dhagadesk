@@ -23,3 +23,10 @@
 4. Match each OK payment to the email the buyer sent (payment ID and email in the note).
 
 Turn on payment alerts in Razorpay (Account & Settings > Notifications, the owner's choice) so every payment also sends an email.
+
+## ₹49 unlock (from 5 Dec 2026)
+1. In the daily check, a ₹49 payment with note "Unlock" shows OK.
+2. Make the link on the Mac: node services/unlock.mjs buyer@email.com
+3. Email the link to the buyer from asrservices7@gmail.com, with the payment ID in the subject.
+4. Lost link: run the command again for the same email and resend.
+Back up ~/keystores/srijanhub/unlock-key.pem. Without it no new links can be made; never share it.
