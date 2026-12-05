@@ -206,5 +206,13 @@
   "for": "Anyone with AI, OTT or app subscriptions",
   "added": "2026-12-04",
   "group": "money"
+ },
+ {
+  "slug": "wedding-budget",
+  "name": "Wedding budget",
+  "line": "List wedding costs, mark per-guest items like food, and see the total, what is paid and what is due.",
+  "for": "Families planning a wedding",
+  "added": "2026-12-05",
+  "group": "money"
  }
 ]
