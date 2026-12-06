@@ -230,5 +230,13 @@
   "for": "Employees giving notice",
   "added": "2026-12-06",
   "group": "letters"
+ },
+ {
+  "slug": "cgpa-calc",
+  "name": "SGPA to CGPA",
+  "line": "Type each semester's SGPA and credits to get your CGPA and the SGPA you need next semester.",
+  "for": "College students",
+  "added": "2026-12-06",
+  "group": "study"
  }
 ]
