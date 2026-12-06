@@ -218,7 +218,7 @@
  {
   "slug": "split-bills",
   "name": "Split bills",
-  "line": "Add who paid what on a trip, dinner or shared flat, and see who owes whom with the fewest payments.",
+  "line": "Add who paid what on a trip, dinner or shared flat, and see who owes whom in a short list of payments.",
   "for": "Friends, flatmates and families sharing costs",
   "added": "2026-12-05",
   "group": "money"
