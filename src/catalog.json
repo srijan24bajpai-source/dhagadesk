@@ -222,5 +222,13 @@
   "for": "Friends, flatmates and families sharing costs",
   "added": "2026-12-05",
   "group": "money"
+ },
+ {
+  "slug": "resignation",
+  "name": "Resignation letter",
+  "line": "Type your notice days, see your last working day and get a resignation letter in English or Hindi.",
+  "for": "Employees giving notice",
+  "added": "2026-12-06",
+  "group": "letters"
  }
 ]
