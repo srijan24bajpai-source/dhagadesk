@@ -238,5 +238,13 @@
   "for": "College students",
   "added": "2026-12-06",
   "group": "study"
- }
+ },
+{
+  "slug": "expense-claim",
+  "name": "Expense claim form",
+  "line": "List your travel, food and office expenses by date, subtract any advance and print a claim with the total in words.",
+  "for": "Employees and small teams",
+  "added": "2026-12-07",
+  "group": "money"
+}
 ]

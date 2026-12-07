@@ -1,0 +1,9 @@
+<!--title:Expense claim form, free and on your device--><!--desc:List your travel, food and office expenses by date, subtract any advance and print a clean reimbursement claim with the total in words. Free, no sign-up, made on your device.-->
+<h1>Expense claim form</h1><p class="prose">For employees and small teams. Type each expense, subtract any advance you already got, and print or save a reimbursement claim your manager can sign.</p>
+<section class="two"><form id="f"><div class="grid"><label>Company<small>Optional</small><input id="company" maxlength="80"></label><label>Employee name<input id="employee" maxlength="80"></label><label>Designation<small>Optional</small><input id="designation" maxlength="80"></label><label>Employee ID<small>Optional</small><input id="empId" maxlength="80"></label><label>Claim from<small>Optional</small><input id="from" type="date"></label><label>Claim to<small>Optional</small><input id="to" type="date"></label></div>
+<label>Purpose of the trip or claim<small>Optional</small><textarea id="purpose" rows="2" maxlength="200"></textarea></label>
+<div id="rows"></div><button type="button" id="add">Add expense</button>
+<label>Advance already received<small>Optional, in rupees</small><input id="advance" inputmode="decimal" maxlength="12"></label></form>
+<div class="panel"><div class="sheet paper" id="sheet"></div><p class="msg bad" id="m" role="status"></p><button type="button" id="pr" disabled>Print or save as PDF</button></div></section>
+<section class="prose"><h2>Good to know</h2><p>This tool only adds up the amounts you type. It states no rate, limit or rule: your company's travel policy decides what is paid, and you should attach the bills it asks for. Your details stay on this device and are not saved.</p></section>
+<script type="module" src="/tools/expense-claim/app.js"></script>
