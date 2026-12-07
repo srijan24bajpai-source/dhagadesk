@@ -246,5 +246,13 @@
   "for": "Employees and small teams",
   "added": "2026-12-07",
   "group": "money"
-}
+},
+ {
+  "slug": "bonafide",
+  "name": "Bonafide certificate letter",
+  "line": "Write a request to your principal for a bonafide certificate, with ready certificate text, in English or Hindi.",
+  "for": "Students and parents",
+  "added": "2026-12-07",
+  "group": "letters"
+ }
 ]
