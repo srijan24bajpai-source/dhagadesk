@@ -239,20 +239,28 @@
   "added": "2026-12-06",
   "group": "study"
  },
-{
+ {
   "slug": "expense-claim",
   "name": "Expense claim form",
   "line": "List your travel, food and office expenses by date, subtract any advance and print a claim with the total in words.",
   "for": "Employees and small teams",
   "added": "2026-12-07",
   "group": "money"
-},
+ },
  {
   "slug": "bonafide",
   "name": "Bonafide certificate letter",
   "line": "Write a request to your principal for a bonafide certificate, with ready certificate text, in English or Hindi.",
   "for": "Students and parents",
   "added": "2026-12-07",
+  "group": "letters"
+ },
+ {
+  "slug": "noc-letter",
+  "name": "NOC letter from employer",
+  "line": "Write a request to HR for a No Objection Certificate, with ready NOC text, in English or Hindi.",
+  "for": "Employees",
+  "added": "2026-12-08",
   "group": "letters"
  }
 ]
