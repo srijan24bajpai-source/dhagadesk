@@ -262,5 +262,13 @@
   "for": "Employees",
   "added": "2026-12-08",
   "group": "letters"
+ },
+ {
+  "slug": "self-declaration",
+  "name": "Self declaration letter",
+  "line": "Make a plain self declaration for address, income or name spelling, in English or Hindi, and print it.",
+  "for": "Students, job seekers and families",
+  "added": "2026-12-08",
+  "group": "letters"
  }
 ]
