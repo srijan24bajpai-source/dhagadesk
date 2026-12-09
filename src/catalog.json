@@ -278,5 +278,13 @@
   "for": "Shopkeepers, tutors, freelancers and landlords",
   "added": "2026-12-09",
   "group": "money"
+ },
+ {
+  "slug": "bank-letter",
+  "name": "Bank letter",
+  "line": "Write an application to your bank manager in English or Hindi: block a card, change address or mobile, close an account, get a statement.",
+  "for": "Account holders who need a letter for the branch",
+  "added": "2026-12-09",
+  "group": "letters"
  }
 ]
