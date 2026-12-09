@@ -270,5 +270,13 @@
   "for": "Students, job seekers and families",
   "added": "2026-12-08",
   "group": "letters"
+ },
+ {
+  "slug": "payment-receipt",
+  "name": "Payment receipt",
+  "line": "Make a payment receipt with the amount in words, date and mode of payment, and print it.",
+  "for": "Shopkeepers, tutors, freelancers and landlords",
+  "added": "2026-12-09",
+  "group": "money"
  }
 ]
