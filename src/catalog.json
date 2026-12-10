@@ -294,5 +294,13 @@
   "for": "Tenants and landlords who need a written notice",
   "added": "2026-12-10",
   "group": "letters"
+ },
+ {
+  "slug": "consumer-complaint",
+  "name": "Consumer complaint letter",
+  "line": "Write a complaint to a seller or company in English or Hindi: refund not received, defective product, order not delivered, poor service.",
+  "for": "Online and shop buyers who need a written complaint",
+  "added": "2026-12-10",
+  "group": "letters"
  }
 ]
