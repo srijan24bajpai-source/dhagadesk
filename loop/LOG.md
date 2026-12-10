@@ -1,5 +1,8 @@
 # Daily log (newest first)
 
+## 2026-12-10 (later): eight-tool release deployed
+Commit 44ea081 is live after the owner signed the Vercel CLI back in to the team that owns dhagadesk. All eight new tool pages, DueDesk, Wedding budget, the home page and /api/config return 200; the rent letter date fix and receipt wrap fix are in the served files. IndexNow run once: 49 pages, 200. Not part of this release: Consumer complaint letter (#27), merged but not yet reviewed.
+
 ## 2026-12-10 (cloud run): Consumer complaint letter
 Bank rate check (reported first): not re-checked this run (no search spent on it); DueDesk still 6.25% and the 9 and 10 Dec logs found sources agreeing. Not changed.
 Why: letters is the toolbox's strongest group and there was no complaint letter for buyers. Evidence is secondary: a search (10 Dec 2026) shows law-firm and tax pages (Lexology, Legal500, Taxguru) agree the Consumer Protection (E-Commerce) (Amendment) Rules, 2026 start 1 Jan 2027 and make joining the National Consumer Helpline mandatory for platforms; ClickPost and others cover refund-pending complaints. No rule is shipped: the tool states no law, deadline or penalty, and only mentions the helpline by name in its Good to know text (no link). Google autocomplete blocked from this environment (wording and volume unchecked). Name not checked on Google Play or name.vercel.app.
