@@ -31,7 +31,8 @@ export function claim(v) {
   if (from && to && from > to) throw new RangeError('The claim end date is before the start date');
   const rows = [];
   for (const r of v.rows || []) {
-    const blank = !t(r.date) && !t(r.what) && !t(r.amount) && !t(r.kind) && !t(r.receipt); if (blank) continue;
+    // The type select always has a value, so it does not count when deciding whether a row is empty.
+    const blank = !t(r.date) && !t(r.what) && !t(r.amount) && !t(r.receipt); if (blank) continue;
     const what = t(r.what), kind = t(r.kind), receipt = t(r.receipt);
     if (!what) throw new RangeError('Say what each expense was for');
     if (what.length > 60 || kind.length > 30 || receipt.length > 30) throw new RangeError(`"${what.slice(0, 20)}": keep the text shorter`);

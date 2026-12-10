@@ -21,6 +21,10 @@ test('typed text stays text and is trimmed', () => {
   const r = receipt({ ...b, payer: '  <img src=x onerror=1>  ' });
   assert.match(r.text, /from <img src=x onerror=1> towards/);
 });
+test('every receipt paragraph with typed text wraps long words (no sideways scroll on phones)', () => {
+  const s = readFileSync(new URL('../src/tools/payment-receipt/app.js', import.meta.url), 'utf8');
+  for (const m of s.matchAll(/el\('p', \{([^}]*)textContent: (?!'Signature)/g)) assert.match(m[1], /className: 'pre'/);
+});
 test('no network or innerHTML', () => {
   for (const f of ['receipt.js', 'app.js']) { const s = readFileSync(new URL(`../src/tools/payment-receipt/${f}`, import.meta.url), 'utf8'); assert.doesNotMatch(s, /innerHTML|fetch\(|XMLHttpRequest|https?:\/\//); }
   const h = readFileSync(new URL('../src/tools/payment-receipt/index.html', import.meta.url), 'utf8'); assert.doesNotMatch(h, /https?:\/\/|<script(?![^>]*src=)/);

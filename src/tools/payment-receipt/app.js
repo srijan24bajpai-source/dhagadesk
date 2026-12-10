@@ -9,7 +9,7 @@ function draw() {
   try {
     const r = receipt(v);
     $('sheet').replaceChildren(el('h2', { textContent: 'Payment receipt' }), el('p', { className: 'pre', textContent: [r.no && `Receipt no: ${r.no}`, `Date: ${r.date}`].filter(Boolean).join('\n') }),
-      el('p', { textContent: r.text }), el('p', { className: 'pre', textContent: [r.mode && `Paid by: ${r.mode}`, r.ref && `Reference: ${r.ref}`, r.balance && `Balance still due: ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(r.balance / 100)}`, `Received by: ${r.receiver}`].filter(Boolean).join('\n') }),
+      el('p', { className: 'pre', textContent: r.text }), el('p', { className: 'pre', textContent: [r.mode && `Paid by: ${r.mode}`, r.ref && `Reference: ${r.ref}`, r.balance && `Balance still due: ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(r.balance / 100)}`, `Received by: ${r.receiver}`].filter(Boolean).join('\n') }),
       el('p', { textContent: 'Signature: ____________________' }));
     $('m').textContent = ''; $('pr').disabled = false;
   } catch (e) { $('sheet').replaceChildren(); $('pr').disabled = true; $('m').textContent = ['receiver', 'payer', 'amount', 'purpose'].some((k) => $(k).value.trim()) ? e.message : ''; }

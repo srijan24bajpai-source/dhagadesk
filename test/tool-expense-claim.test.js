@@ -20,6 +20,7 @@ test('advance bigger than expenses means employee returns money', () => {
 });
 test('blank rows skipped; claim dates enforced', () => {
   assert.equal(claim({ ...base, rows: [...base.rows, row('', '', '', '', '')] }).rows.length, 2);
+  assert.equal(claim({ ...base, rows: [...base.rows, { date: '', kind: 'Travel', what: '', amount: '', receipt: '' }] }).rows.length, 2, 'a new row with only the default type is skipped');
   assert.equal(claim({ ...base, from: '2026-12-01', to: '2026-12-03' }).rows.length, 2);
   assert.throws(() => claim({ ...base, from: '2026-12-02' }), /outside/); assert.throws(() => claim({ ...base, to: '2026-12-02' }), /outside/);
   assert.throws(() => claim({ ...base, from: '2026-12-05', to: '2026-12-01' }), /before/);
