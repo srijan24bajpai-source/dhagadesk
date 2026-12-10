@@ -11,11 +11,11 @@ test('vacate letter in English and Hindi', () => {
 });
 test('deposit, repair, increase, reminder', () => {
   assert.match(rent({ ...b, kind: 'deposit', amount: '50000', vacateOn: '' }).letter, /deposit of Rs\. 50,000\. Please return/);
-  assert.match(rent({ ...b, kind: 'deposit', amount: '50000' }).letter, /vacated the premises on 31 January 2027/);
+  assert.match(rent({ ...b, kind: 'deposit', amount: '50000', vacateOn: '2026-11-30' }).letter, /vacated the premises on 30 November 2026/);
   assert.match(rent({ ...b, kind: 'repair', issue: 'water leak in kitchen' }).letter, /water leak in kitchen/);
   const inc = rent({ ...b, kind: 'increase', oldRent: '10000', newRent: '11000', from: '2027-02-01' }).letter; assert.match(inc, /\(Tenant\)/); assert.match(inc, /Rs\. 10,000.*1 February 2027.*Rs\. 11,000/s);
   assert.match(rent({ ...b, kind: 'reminder', amount: '11000', period: 'December 2026' }).letter, /December 2026, Rs\. 11,000, has not reached me/);
-  for (const [k] of KINDS) assert.doesNotThrow(() => rent({ ...b, lang: 'hi', kind: k, amount: '100', issue: 'x', oldRent: '1', newRent: '2', from: '2027-01-01', period: 'x' }));
+  for (const [k] of KINDS) assert.doesNotThrow(() => rent({ ...b, lang: 'hi', kind: k, ...(k === 'deposit' && { vacateOn: '2026-11-30' }), amount: '100', issue: 'x', oldRent: '1', newRent: '2', from: '2027-01-01', period: 'x' }));
   assert.equal(writer('vacate'), 'tenant'); assert.equal(writer('reminder'), 'landlord');
 });
 test('bad input', () => {
@@ -31,4 +31,12 @@ test('typed text stays text and is trimmed', () => {
 test('no network or innerHTML, no outside link, no rule stated', () => {
   for (const f of ['rent.js', 'app.js']) { const s = readFileSync(new URL(`../src/tools/rent-letters/${f}`, import.meta.url), 'utf8'); assert.doesNotMatch(s, /innerHTML|fetch\(|XMLHttpRequest|https?:\/\//); }
   const h = readFileSync(new URL('../src/tools/rent-letters/index.html', import.meta.url), 'utf8'); assert.doesNotMatch(h, /https?:\/\/|<script(?![^>]*src=)/);
+});
+
+test('deposit letter refuses a vacating date after the letter date', async () => {
+  const { rent: r } = await import('../src/tools/rent-letters/rent.js');
+  const d = { kind: 'deposit', lang: 'en', name: 'a', other: 'b', address: 'c', amount: '100', date: '2026-12-10' };
+  assert.throws(() => r({ ...d, vacateOn: '2026-12-11' }), /after the letter date/);
+  assert.match(r({ ...d, vacateOn: '2026-12-10' }).letter, /vacated the premises on 10 December 2026/);
+  assert.doesNotMatch(r({ ...d, vacateOn: '' }).letter, /vacated/);
 });

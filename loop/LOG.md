@@ -1,5 +1,10 @@
 # Daily log (newest first)
 
+## 2026-12-10: released SGPA to CGPA, Expense claim, Bonafide, NOC, Self declaration, Payment receipt, Bank letter, Rent letters (#17 to #22, #24, #25) and the receipt scroll fix (#23)
+Owner approved the release and the fix below. Reviewed the tool code by hand as data: no network calls, unsafe HTML or storage of typed details. Guard allowed the merged changes; npm test 167 pass; build ok. Browser (dev server) at 375 px and 1280 px, all eight tools, each letter kind and both languages where offered: output drawn, typed HTML not turned into elements, long unbroken text caused no sideways scroll, no console errors.
+Fixed in this release: the Rent letters deposit request accepted a vacating date after the letter date and wrote that the writer had already vacated. It now asks for the date to be left blank. One older test relied on that behaviour and was given a past date.
+Not tested: real print or PDF output, copy button on a phone, Android app, a Hindi reader's review.
+
 ## 2026-12-09 (cloud run): Payment receipt
 Bank rate check (reported first): matches. Search today shows the RBI press release (rbi.org.in prid=64116, in results, page not opened), Moneylife, Taxguru and Business Standard: 4 Dec 2026 MPC repo 6.00%, Bank Rate and MSF 6.25%, SDF 5.75%; src/tools/duedesk/calc.js has 6.25. One Oneindia article shows the Dec 2025 cut and was treated as misdated. Not changed.
 Why: the money group has invoices, quotes and rent receipts but no plain receipt for fees, advances or goods, for tutors, shopkeepers and freelancers. No new search evidence beyond the toolbox gap and common receipt fields (receiver, payer, amount in words, purpose, mode); this is a judgement, not volume. Google autocomplete blocked (host not allowed from this environment); wording unchecked. Name not checked on Google Play or name.vercel.app. The tool states no rate, rule or deadline.

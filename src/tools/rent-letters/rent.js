@@ -41,6 +41,7 @@ export function rent(v) {
   } else if (k[0] === 'deposit') {
     const a = rupees(v.amount, 'the deposit amount');
     const t = c(v.vacateOn, 12) ? day(v.vacateOn, 'the date you vacated') : null;
+    if (t && t > date) throw new RangeError('The vacating date is after the letter date. Leave it blank if you have not vacated yet');
     bits.push(i ? `मैंने ${a} सिक्योरिटी डिपॉज़िट जमा किया था${t ? ` और ${fmt(t, 1)} को परिसर खाली कर दिया है` : ''}। कृपया यह राशि मुझे वापस करें। यदि कोई कटौती है तो कृपया उसका विवरण दें।` : `I had paid a security deposit of ${a}${t ? ` and I vacated the premises on ${fmt(t, 0)}` : ''}. Please return this amount to me. If you deduct anything, please send me the details.`);
   } else if (k[0] === 'repair') {
     const p = c(v.issue, 240);
