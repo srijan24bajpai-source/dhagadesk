@@ -286,5 +286,13 @@
   "for": "Account holders who need a letter for the branch",
   "added": "2026-12-09",
   "group": "letters"
+ },
+ {
+  "slug": "rent-letters",
+  "name": "Rent letters",
+  "line": "Letters between tenant and landlord in English or Hindi: notice to vacate, deposit refund, repair, rent change, rent reminder.",
+  "for": "Tenants and landlords who need a written notice",
+  "added": "2026-12-10",
+  "group": "letters"
  }
 ]
