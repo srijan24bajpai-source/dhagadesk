@@ -12,3 +12,4 @@
 - Run `npm test` and `node scripts/guard.mjs origin/main` first. If a browser is available, check the tool at 375px and desktop; if not, say so in the log.
 - Do not run npm run deploy, vercel, sign-android or add-test-keys. Do not post, message or sign in anywhere.
 - No personal names. The business is ASR Services Private Limited.
+- Priority from 11 Dec 2026 (owner wants monthly recurring revenue): prefer tools a shop, salon, clinic, coaching class or tiffin service uses every month (bills, receipts, staff, stock, customer dues, price lists, offers), because those users are the buyers of the ₹999 a month plan at /business/. Each such tool's page ends with one line linking to /business/. Second priority until March: board exams and government recruitment forms.

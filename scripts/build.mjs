@@ -1,5 +1,6 @@
 import { readFileSync as R, writeFileSync as W, mkdirSync as M, rmSync, cpSync, readdirSync } from 'node:fs';
 import { DEFAULT_BANK_RATE as rate, BANK_RATE_AS_OF } from '../src/tools/duedesk/calc.js';
+import { site as sampleSite } from '../services/make.mjs';
 const android = process.argv.includes('--android'), out = android ? 'android/app/src/main/assets/www' : 'dist';
 const OWNER = 'ASR Services Private Limited'; // the business name shown everywhere; never a person's name
 const EMAIL = 'asrservices7@gmail.com'; // public contact address, approved by the owner
@@ -27,7 +28,7 @@ function page(src, dest) {
   const full = t.startsWith('Srijan') ? t : `${t}, ${fun ? 'Srijan Fun' : 'Srijan Hub'}`;
   if (!path.includes('404') && !fun) urls.push(path);
   const seo = android ? '' : `<link rel="canonical" href="${fun ? FUN : SITE}${path}"><meta property="og:type" content="website"><meta property="og:title" content="${full}"><meta property="og:description" content="${d}"><meta property="og:image" content="${SITE}/assets/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="/assets/touch.png"><meta property="og:site_name" content="${fun ? 'Srijan Fun' : 'Srijan Hub'}"><meta property="og:url" content="${fun ? FUN : SITE}${path}">${/^\/tools\//.test(path) ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebApplication', name: t, description: d, url: (fun ? FUN : SITE) + path, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: 'en-IN' })}</script>` : ''}`;
-  const nav = android ? '' : fun ? `<a href="${HUB}/contact/">Contact</a>` : '<a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>';
+  const nav = android ? '' : fun ? `<a href="${HUB}/contact/">Contact</a>` : '<a href="/business/">For business</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a>';
   const at = fun ? HUB : '', foot = android ? '' : ['about', 'contact', ...(fun ? [] : ['pricing']), 'privacy', 'terms', ...(fun ? [] : ['refunds'])].map((x) => `<a href="${at}/${x}/">${x[0].toUpperCase()}${x.slice(1)}</a>`).join('') + (fun ? `<a href="${HUB}/">Practical tools: Srijan Hub</a>` : '');
   const brand = fun ? 'Srijan Fun' : 'Srijan Hub', home = fun ? '/fun/' : '/';
   const slug = /\/tools\/([^/]+)\//.exec(path)?.[1];
@@ -43,4 +44,5 @@ for (const t of cat) { if (android && isFun(t.slug)) continue; cpSync(`src/tools
 if (android) { rmSync(`${out}/assets/pay.js`); rmSync(`${out}/assets/gate.js`); rmSync(`${out}/assets/gate-core.js`); rmSync(`${out}/assets/og.png`); rmSync(`${out}/assets/touch.png`); rmSync(`${out}/assets/pricing.js`); } else W(`${out}/manifest.webmanifest`, JSON.stringify({ name: 'Srijan Hub', short_name: 'Srijan Hub', start_url: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#a3123a', icons: [{ src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }));
 if (!android) { W(`${out}/ca43ad0b40d51e83360cf6992bf07534.txt`, 'ca43ad0b40d51e83360cf6992bf07534'); W(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>`); W(`${out}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`); }
 if (!android) W(`${out}/_headers`, '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n');
+if (!android) for (const n of ['salon', 'coaching']) { M(`${out}/samples/${n}`, { recursive: true }); W(`${out}/samples/${n}/index.html`, sampleSite(JSON.parse(R(`services/clients/sample-${n}.json`, 'utf8')))); } // sample customer pages for /business/; marked noindex
 console.log('built', out);
