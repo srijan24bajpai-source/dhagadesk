@@ -1,15 +1,27 @@
 const KEY = 'kk.pass';
-export const pass = () => { try { const p = JSON.parse(localStorage.getItem(KEY)); return p && p.expires > Date.now() ? p : null; } catch { return null; } };
-const save = (p) => { localStorage.setItem(KEY, JSON.stringify(p)); dispatchEvent(new Event('kk-pass')); };
+const UNLOCK_KEY = 'sh.unlock.pass';
+const SERVICE_KEY = 'kk.service';
+const readStore = (k) => { try { const p = JSON.parse(localStorage.getItem(k)); return p && p.expires > Date.now() ? p : null; } catch { return null; } };
+export const pass = () => readStore(KEY);
+export const unlockPass = () => readStore(UNLOCK_KEY);
+export const serviceReceipt = () => readStore(SERVICE_KEY);
+const save = (p) => {
+  const k = p.kind === 'unlock' ? UNLOCK_KEY : p.kind === 'service' ? SERVICE_KEY : KEY;
+  localStorage.setItem(k, JSON.stringify(p));
+  dispatchEvent(new Event('kk-pass'));
+};
 export async function api(path, body) {
   let r; try { r = await fetch('/api/' + path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch { throw new Error('No connection. Check your internet and try again.'); }
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'That did not work. Try again.'); return d;
 }
 const PENDING = 'kk.pending';
-export async function buy() {
-  const o = await api('order', {});
+export async function buy(product = 'srijanhub-pro-1y', opts = {}) {
+  const payload = { product };
+  if (opts.shop) payload.shop = opts.shop;
+  if (opts.returnTo) payload.returnTo = opts.returnTo;
+  const o = await api('order', payload);
   if (!/^https:\/\/([a-z0-9-]+\.)?(rzp\.io|razorpay\.com)\//.test(o.url)) throw new Error('Razorpay did not return a payment page. Try again.');
-  localStorage.setItem(PENDING, JSON.stringify({ linkId: o.linkId, reference: o.reference }));
+  localStorage.setItem(PENDING, JSON.stringify({ linkId: o.linkId, reference: o.reference, product: o.product || product }));
   location.href = o.url;
 }
 // Runs when Razorpay sends the buyer back, or on a later visit if they closed the tab.

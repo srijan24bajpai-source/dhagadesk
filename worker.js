@@ -1,6 +1,6 @@
 import * as config from './api/config.js'; import * as order from './api/order.js'; import * as verify from './api/verify.js';
-import * as restore from './api/restore.js'; import * as notice from './api/notice.js'; import * as pro from './api/pro.js'; import * as statement from './api/statement.js';
-const routes = new Map(Object.entries({ config, order, verify, restore, notice, statement, pro }));
+import * as restore from './api/restore.js'; import * as notice from './api/notice.js'; import * as pro from './api/pro.js'; import * as statement from './api/statement.js'; import * as webhook from './api/webhook.js';
+const routes = new Map(Object.entries({ config, order, verify, restore, notice, statement, pro, webhook }));
 const plain = (error, status) => Response.json({ error }, { status });
 export default {
   async fetch(request, env) {

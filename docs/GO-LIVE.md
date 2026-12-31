@@ -7,11 +7,12 @@ Deploy with `npm run deploy`. The project is on Hobby, which Vercel's terms (sec
 Buyers pay on Razorpay's own page; card details never reach this site.
 1. Switch the dashboard to Test Mode before creating a key. The existing LIVE key serves upsc-prep-official.vercel.app: regenerating it can break that site's payments.
 2. Run `scripts/add-test-keys.sh`. It takes the test key privately, checks it with Razorpay and saves it to Vercel. Then run `npm run deploy`.
-3. Make a test purchase, create a notice, restore the pass, refund it in Razorpay and confirm the notice stops working. This is the first real check of Razorpay's responses.
-4. The account has an approved website and a live key, so it looks activated. Add https://srijanhub.vercel.app as an additional website (dashboard says 24 to 48 hours; Razorpay's docs limit this to e-commerce). Do this after the contact page has a real address. Reason to paste:
+3. Open `/pricing/?test=1` (and `/business/?test=1`) to enable test-mode buttons (regular visitors see "Payments open soon" while in test mode). Make a test purchase for ₹49 Unlock, ₹299 Pro, or a Business plan, create a notice, restore the pass, refund it in Razorpay and confirm the notice stops working.
+4. Optional webhook: add `https://srijanhub.vercel.app/api/webhook` in Razorpay Dashboard > Webhooks (`payment_link.paid`, `payment.captured`, `refund.created`) and save `RAZORPAY_WEBHOOK_SECRET` in Vercel.
+5. The account has an approved website and a live key, so it looks activated. Add https://srijanhub.vercel.app as an additional website (dashboard says 24 to 48 hours; Razorpay's docs limit this to e-commerce). Do this after the contact page has a real address. Reason to paste:
    > Srijan Hub (srijanhub.vercel.app), run by ASR Services Private Limited, is a website of small software tools for freelancers and small businesses in India. The tools are free to use. Customers can buy an optional one-year digital pass, Srijan Hub Pro, for a single payment of 299 rupees, which unlocks formal payment demand notices. Delivery is online and immediate after payment. The site publishes pricing, contact, privacy, terms and refund pages. Payments are made on a Razorpay payment page.
    Razorpay refused "ASR Services" as the brand name (29 Nov 2026): it must match the account's business name or an approved website. The site says ASR Services and the account does not, The owner chose to leave Razorpay unchanged; the pricing and terms pages tell buyers the checkout name can differ. Before live payments, get the company's directors to agree in writing, and have an accountant confirm who should receive the money.
-5. Upgrade to Vercel Pro, put in live keys, then `vercel env add ALLOW_LIVE_PAYMENTS production` with `yes`, and deploy.
+6. Upgrade to Vercel Pro, put in live keys, then `vercel env add ALLOW_LIVE_PAYMENTS production` with `yes`, and deploy.
 
 Never paste a key into chat or commit one.
 
