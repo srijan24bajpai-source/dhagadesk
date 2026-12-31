@@ -15,14 +15,25 @@ export async function api(path, body) {
   const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'That did not work. Try again.'); return d;
 }
 const PENDING = 'kk.pending';
-export async function buy(product = 'srijanhub-pro-1y', opts = {}) {
+export async function createOrder(product = 'srijanhub-pro-1y', opts = {}) {
   const payload = { product };
   if (opts.shop) payload.shop = opts.shop;
   if (opts.returnTo) payload.returnTo = opts.returnTo;
   const o = await api('order', payload);
   if (!/^https:\/\/([a-z0-9-]+\.)?(rzp\.io|razorpay\.com)\//.test(o.url)) throw new Error('Razorpay did not return a payment page. Try again.');
-  localStorage.setItem(PENDING, JSON.stringify({ linkId: o.linkId, reference: o.reference, product: o.product || product }));
+  const w = { linkId: o.linkId, reference: o.reference, product: o.product || product };
+  localStorage.setItem(PENDING, JSON.stringify(w));
+  return { ...w, url: o.url };
+}
+export async function buy(product = 'srijanhub-pro-1y', opts = {}) {
+  const o = await createOrder(product, opts);
   location.href = o.url;
+}
+export async function verifyOrder(w) {
+  const p = await api('verify', w);
+  save(p);
+  localStorage.removeItem(PENDING);
+  return p;
 }
 // Runs when Razorpay sends the buyer back, or on a later visit if they closed the tab.
 export async function finish() {
@@ -30,7 +41,7 @@ export async function finish() {
   try { w = JSON.parse(localStorage.getItem(PENDING)); } catch {}
   if (id) { if (!w || w.linkId !== id) w = { linkId: id, reference: q.get('razorpay_payment_link_reference_id') || '' }; localStorage.setItem(PENDING, JSON.stringify(w)); history.replaceState(null, '', location.pathname); }
   if (!w) return null;
-  const p = await api('verify', w); save(p); localStorage.removeItem(PENDING); return p;
+  return verifyOrder(w);
 }
 export async function restore(paymentId, payer) { const p = await api('restore', { paymentId, payer }); save(p); return p; }
 export const refreshConfig = () => api('config').catch(() => ({ enabled: false }));
